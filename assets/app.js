@@ -55,7 +55,9 @@
       list: "목록",
       map: "지도",
       regions: [
-        ["all", "전체"], ["seoul", "서울"], ["gyeonggi-south", "경기 남부·동부"], ["gyeonggi-north", "경기 서부·북부"],
+        ["all", "전체"], ["seoul", "서울"],
+        ["gyeonggi-south", "경기 남부"], ["gyeonggi-east", "경기 동부"],
+        ["gyeonggi-west", "경기 서부·남서"], ["gyeonggi-north", "경기 북부"],
         ["songdo", "송도·연수"], ["oldtown", "원도심"],
         ["north", "계양·부평·검단"], ["yeongjong", "영종"], ["bucheon", "부천"], ["gimpo", "김포"]
       ],
@@ -148,7 +150,9 @@
       list: "リスト",
       map: "地図",
       regions: [
-        ["all", "すべて"], ["seoul", "ソウル"], ["gyeonggi-south", "京畿南部・東部"], ["gyeonggi-north", "京畿西部・北部"],
+        ["all", "すべて"], ["seoul", "ソウル"],
+        ["gyeonggi-south", "京畿南部"], ["gyeonggi-east", "京畿東部"],
+        ["gyeonggi-west", "京畿西部・南西"], ["gyeonggi-north", "京畿北部"],
         ["songdo", "松島・延寿"], ["oldtown", "旧市街（開港場）"],
         ["north", "桂陽・富平・検丹"], ["yeongjong", "永宗"], ["bucheon", "富川"], ["gimpo", "金浦"]
       ],
