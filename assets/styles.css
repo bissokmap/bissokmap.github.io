@@ -1595,3 +1595,20 @@ body.view-top .panel { display: flex; }
 @media (max-width: 879px) {
   .quickfilters .chips { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; }
 }
+
+/* 데스크톱: TOP 순위 칩을 더해도 패널 행이 한 줄에 들어가게 간격·글자를 살짝 줄인다 */
+@media (min-width: 880px) {
+  .panel__row { flex-wrap: nowrap; gap: 5px; }
+  .panel__row .chip { font-size: 12px; padding: 6px 8px; }
+  .panel__row .btn { font-size: 12px; padding: 6px 6px; }
+  .panel__row .btn--text { padding: 6px 4px; }
+}
+
+@media (min-width: 880px) {
+  .panel__row { gap: 4px; }
+  .panel__row .chip { padding: 5px 7px; }
+  .panel__row .btn { padding: 5px 6px; }
+  .panel__row .btn--text { padding: 5px 4px; }
+  /* 데스크톱은 헤더에 157곳 칩이 있어 패널 행의 중복 카운트를 숨긴다 */
+  .panel__row .count { display: none; }
+}
