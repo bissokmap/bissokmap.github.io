@@ -1,9 +1,13 @@
-/* 비쏙맵 BissokMap · ビッソクマップ — 데이터 (인천·부천·김포·서울·경기 152곳)
- * 모든 시설 정보는 2026-11-27 기준 공식 홈페이지·공공데이터로 확인한 내용만 수록했습니다.
+/* 비쏙맵 BissokMap · ビッソクマップ — 데이터 (인천·부천·김포·서울·경기 157곳)
+ * 모든 시설 정보는 2026-12-17 기준 공식 홈페이지·공공데이터로 확인한 내용만 수록했습니다.
  * 확인되지 않은 항목은 비워 두었습니다(추정으로 채우지 않음).
  * themes: activity(액티비티·놀이) / animal(동물·바다·식물) / experience(체험·만들기)
  *         museum(박물관·전시) / library(도서관·북카페) / season(시즌·팝업·행사) / cafe(대형카페·휴식)
- * popularity: 1~100 인기 점수(인지도·검색·방문 관심도·인스타 화제성·시설 규모, 2026-11-27 기준)
+ * ages: infant(0~2세) / toddler(3~5세) / kids(6세+·초등)
+ * tags: rain(비·눈 실내) / cold(한파 완전실내) / dust(미세먼지 청정) / stroller(유모차·수유 편함)
+ *       reserve(사전예약 필수) / baby(수유실·기저귀) / hidden(숨은 명소)
+ * season: {start, end, title?} — 끝난 행사는 시즌 필터에서 자동으로 빠집니다.
+ * popularity: 1~100 인기·관심 점수(인지도·검색·방문 관심도·인스타 화제성·시설 규모, 2026-11-27 기준 + 9단계 신규)
  * 좌표는 카카오맵·구글맵 장소 좌표이며, 상세의 지도 링크는 상호명으로 검색해 정확한 지점을 엽니다.
  */
 window.RKM_PLACES = [
@@ -38,12 +42,14 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
+      "rain",
+      "cold",
+      "dust",
       "baby",
-      "stroller",
-      "rain"
+      "stroller"
     ],
     "baby": {
       "ko": "1층 수유실·물품보관함, 유모차 대여(24개월 이하, 1층 안내데스크)",
@@ -142,10 +148,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "baby": {
@@ -249,10 +257,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
-      "rain"
+      "rain",
+      "cold",
+      "dust"
     ],
     "parking": {
       "ko": "주차장 있음",
@@ -350,10 +360,12 @@ window.RKM_PLACES = [
     },
     "cost": "free",
     "ages": [
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "parking": {
@@ -420,12 +432,14 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
+      "rain",
+      "cold",
+      "dust",
       "baby",
-      "stroller",
-      "rain"
+      "stroller"
     ],
     "baby": {
       "ko": "1층 영유아·어린이자료실, 계단형 서가",
@@ -492,9 +506,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
+      "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller",
       "hidden"
@@ -597,13 +614,15 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "activity"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby"
     ],
     "baby": {
@@ -699,13 +718,15 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "activity"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -811,13 +832,15 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "animal"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden"
     ],
     "baby": {
@@ -911,13 +934,14 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "activity"
     ],
     "tags": [
       "rain",
+      "dust",
       "hidden"
     ],
     "baby": {
@@ -1012,10 +1036,12 @@ window.RKM_PLACES = [
     },
     "cost": "free",
     "ages": [
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "parking": {
@@ -1115,9 +1141,13 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
-    "tags": [],
+    "tags": [
+      "rain",
+      "cold",
+      "dust"
+    ],
     "parking": {
       "ko": "전용 주차 없음(차이나타운 공영주차장 이용)",
       "ja": "専用駐車場なし（チャイナタウン公営駐車場を利用）"
@@ -1216,9 +1246,13 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
-    "tags": [],
+    "tags": [
+      "rain",
+      "cold",
+      "dust"
+    ],
     "parking": {
       "ko": "전용 주차 없음(근대문화거리 공영주차장)",
       "ja": "専用駐車場なし（近代文化通り公営駐車場）"
@@ -1316,9 +1350,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
+      "rain",
+      "cold",
+      "dust",
       "hidden"
     ],
     "parking": {
@@ -1380,9 +1417,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
+      "rain",
+      "cold",
+      "dust",
       "hidden"
     ],
     "parking": {
@@ -1444,9 +1484,13 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
-    "tags": [],
+    "tags": [
+      "rain",
+      "cold",
+      "dust"
+    ],
     "parking": {
       "ko": "무료 주차(09:00~18:00)",
       "ja": "駐車場無料（09:00〜18:00）"
@@ -1544,7 +1588,7 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "animal",
@@ -1552,6 +1596,8 @@ window.RKM_PLACES = [
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "hidden"
     ],
@@ -1659,10 +1705,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "baby",
       "stroller"
@@ -1698,10 +1746,12 @@ window.RKM_PLACES = [
     "official": "https://www.insiseol.or.kr/culture/icsmuseum/",
     "sources": [
       "https://www.insiseol.or.kr/culture/icsmuseum/introduction/preview.jsp",
-      "https://www.insiseol.or.kr/culture/icsmuseum/introduction/facility2.jsp"
+      "https://www.insiseol.or.kr/culture/icsmuseum/introduction/facility2.jsp",
+      "https://miri-bom.com/place/97353"
     ],
     "themes": [
-      "experience"
+      "experience",
+      "season"
     ],
     "tips": [
       {
@@ -1715,6 +1765,10 @@ window.RKM_PLACES = [
       {
         "ko": "지하주차장이 1층과 바로 연결되고, 인천시민은 50% 할인됩니다.",
         "ja": "地下駐車場が1階直結で、仁川市民は50%割引です。"
+      },
+      {
+        "ko": "1층 기획전시실에서 2027-03-01까지 '끌리는 과학, 자석의 모든 것' 무료 기획전을 합니다. 상설전시관은 예약 필요.",
+        "ja": "1階企画展示室で2027年3月1日まで無料の企画展「引力の科学、磁石のすべて」を開催。常設展示館は予約が必要です。"
       }
     ],
     "nearbyFood": [
@@ -1741,7 +1795,15 @@ window.RKM_PLACES = [
         }
       }
     ],
-    "popularity": 70
+    "popularity": 70,
+    "season": {
+      "start": "2026-10-30",
+      "end": "2027-03-01",
+      "title": {
+        "ko": "끌리는 과학, 자석의 모든 것",
+        "ja": "引力の科学、磁石のすべて"
+      }
+    }
   },
   {
     "id": "gyeyang",
@@ -1773,9 +1835,12 @@ window.RKM_PLACES = [
     },
     "cost": "low",
     "ages": [
-      "kid"
+      "kids"
     ],
     "tags": [
+      "rain",
+      "cold",
+      "dust",
       "hidden",
       "stroller"
     ],
@@ -1838,11 +1903,13 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
-      "hidden",
-      "rain"
+      "rain",
+      "cold",
+      "dust",
+      "hidden"
     ],
     "parking": {
       "ko": "주차장 있음",
@@ -1903,11 +1970,13 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
-      "hidden",
-      "rain"
+      "rain",
+      "cold",
+      "dust",
+      "hidden"
     ],
     "parking": {
       "ko": "주차장 있음",
@@ -1930,12 +1999,28 @@ window.RKM_PLACES = [
     },
     "official": "https://www.incheon.go.kr/museum/MU030102",
     "sources": [
-      "https://www.incheon.go.kr/museum/MU030102"
+      "https://www.incheon.go.kr/museum/MU030102",
+      "https://www.incheon.go.kr/museum/MU060104/3098570"
     ],
     "themes": [
-      "museum"
+      "museum",
+      "season"
     ],
-    "popularity": 36
+    "popularity": 36,
+    "season": {
+      "start": "2027-01-05",
+      "end": "2027-01-15",
+      "title": {
+        "ko": "겨울방학 교육 '왈강달강 석기 장인'·'우리동네 고고학자'",
+        "ja": "冬休み教育「石器職人」・「近所の考古学者」"
+      }
+    },
+    "tips": [
+      {
+        "ko": "2027-01-05·12 '왈강달강 석기 장인'(초1~2), 1/8·15 '우리동네 고고학자'(초3~6) 무료, 회당 12명. 12/30 10시부터 인천시 통합예약 선착순.",
+        "ja": "2027年1月5・12日「石器職人」（小1〜2）、1月8・15日「近所の考古学者」（小3〜6）無料、各回12人。12月30日10時から仁川市統合予約で先着。"
+      }
+    ]
   },
   {
     "id": "safety",
@@ -1965,9 +2050,12 @@ window.RKM_PLACES = [
     },
     "cost": "free",
     "ages": [
-      "kid"
+      "kids"
     ],
     "tags": [
+      "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -2077,6 +2165,9 @@ window.RKM_PLACES = [
       "toddler"
     ],
     "tags": [
+      "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden",
       "baby"
@@ -2189,9 +2280,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
+      "rain",
+      "cold",
+      "dust",
       "hidden",
       "stroller"
     ],
@@ -2290,13 +2384,15 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "activity"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller"
     ],
@@ -2391,13 +2487,15 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "activity"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "baby": {
@@ -2503,10 +2601,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "baby",
       "hidden"
@@ -2607,10 +2707,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby"
     ],
     "baby": {
@@ -2643,10 +2745,12 @@ window.RKM_PLACES = [
     "official": "https://www.robopark.org/ko/contents/RP0101000000.do",
     "sources": [
       "https://www.robopark.org/ko/contents/RP0101000000.do",
-      "https://www.robopark.org/ko/contents/RP0103000000.do"
+      "https://www.robopark.org/ko/contents/RP0103000000.do",
+      "https://www.gmuseum.kr/ex/boardView?category=ex&id=1290"
     ],
     "themes": [
-      "experience"
+      "experience",
+      "season"
     ],
     "tips": [
       {
@@ -2660,6 +2764,10 @@ window.RKM_PLACES = [
       {
         "ko": "테크노파크 4단지 주차장을 쓰고 매표소에서 차량번호를 등록하면 1시간 무료입니다.",
         "ja": "テクノパーク4団地の駐車場を使い、券売所で車番を登録すると1時間無料。"
+      },
+      {
+        "ko": "3층 기획전시실에서 2027-01-26까지 국립과천과학관 싸이팝 특별전을 로보파크 입장권으로 무료 관람(별도 예약 없음, 10:00~17:00). 힘·빛·파동·에너지 20종 체험물.",
+        "ja": "3階企画展示室で2027年1月26日まで国立果川科学館のサイポップ特別展をロボパーク入場券で無料観覧（別途予約不要、10:00〜17:00）。力・光・波動・エネルギーの体験物20種。"
       }
     ],
     "nearbyFood": [
@@ -2686,7 +2794,15 @@ window.RKM_PLACES = [
         }
       }
     ],
-    "popularity": 58
+    "popularity": 58,
+    "season": {
+      "start": "2026-12-05",
+      "end": "2027-01-26",
+      "title": {
+        "ko": "국립과천과학관 싸이팝 특별전",
+        "ja": "国立果川科学館サイポップ特別展"
+      }
+    }
   },
   {
     "id": "eco",
@@ -2720,9 +2836,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
+      "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller"
     ],
@@ -2822,10 +2941,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller"
     ],
@@ -2930,11 +3051,13 @@ window.RKM_PLACES = [
     },
     "cost": "free",
     "ages": [
-      "kid"
+      "kids"
     ],
     "tags": [
-      "hidden",
-      "rain"
+      "rain",
+      "cold",
+      "dust",
+      "hidden"
     ],
     "parking": {
       "ko": "부천종합운동장 주차장 이용",
@@ -2995,11 +3118,13 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
-      "hidden",
       "rain",
+      "cold",
+      "dust",
+      "hidden",
       "stroller"
     ],
     "parking": {
@@ -3062,9 +3187,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
+      "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -3131,9 +3259,12 @@ window.RKM_PLACES = [
     },
     "cost": "low",
     "ages": [
-      "kid"
+      "kids"
     ],
     "tags": [
+      "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -3197,11 +3328,13 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
-      "hidden",
-      "rain"
+      "rain",
+      "cold",
+      "dust",
+      "hidden"
     ],
     "parking": {
       "ko": "주차장 있음",
@@ -3301,10 +3434,12 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
-      "rain"
+      "rain",
+      "cold",
+      "dust"
     ],
     "baby": {
       "ko": "36개월 미만 무료 입장, 키즈존 운영",
@@ -3412,13 +3547,15 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "activity"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby"
     ],
     "baby": {
@@ -3523,13 +3660,15 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "animal"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "baby": {
@@ -3635,13 +3774,15 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "activity"
     ],
     "tags": [
-      "rain"
+      "rain",
+      "cold",
+      "dust"
     ],
     "baby": {
       "ko": "",
@@ -3747,10 +3888,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
-      "rain"
+      "rain",
+      "cold",
+      "dust"
     ],
     "parking": {
       "ko": "주차장 있음",
@@ -3817,10 +3960,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "parking": {
@@ -3925,9 +4070,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
+      "rain",
+      "cold",
+      "dust",
       "hidden"
     ],
     "parking": {
@@ -3987,13 +4135,15 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "animal"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden"
     ],
     "baby": {
@@ -4099,10 +4249,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "baby"
     ],
@@ -4204,7 +4356,7 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "experience",
@@ -4212,6 +4364,8 @@ window.RKM_PLACES = [
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller"
     ],
@@ -4304,14 +4458,17 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "experience",
-      "museum"
+      "museum",
+      "season"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "stroller",
       "hidden"
@@ -4352,6 +4509,10 @@ window.RKM_PLACES = [
       {
         "ko": "월미도 산책로와 붙어 있어 비 그친 뒤 산책으로 이어가기 좋습니다.",
         "ja": "月尾島の遊歩道に隣接し、雨上がりの散歩にも。"
+      },
+      {
+        "ko": "2027-01-12~1/29 평일 오후 2시, 초등학생 동반 가족 대상 무료 프로그램 '나의 바다'(2층 세미나실, 회당 20명, 온라인 예약).",
+        "ja": "2027年1月12日〜29日の平日14時、小学生連れ家族向けの無料プログラム「私の海」（2階セミナー室、各回20人、オンライン予約）。"
       }
     ],
     "nearbyFood": [
@@ -4370,110 +4531,18 @@ window.RKM_PLACES = [
     "official": "https://inmm.or.kr/",
     "sources": [
       "https://inmm.or.kr/page/ko/selectPage.do?menuSeq=3577&pageSeq=5603",
-      "https://www.incheon.go.kr/ocean/OC030601"
-    ],
-    "popularity": 72
-  },
-  {
-    "id": "incheon-babyfair",
-    "region": "songdo",
-    "name": {
-      "ko": "2026 인천 베이비페어+유아교육전",
-      "ja": "2026 仁川ベビーフェア＋幼児教育展"
-    },
-    "addr": {
-      "ko": "인천광역시 연수구 센트럴로 123 송도컨벤시아 Hall 3",
-      "ja": "仁川広域市 延寿区 セントラル路123 松島コンベンシア Hall 3"
-    },
-    "lat": 37.38876,
-    "lng": 126.64656,
-    "hours": {
-      "ko": "10:00~17:30 (주말 18:00까지)",
-      "ja": "10:00〜17:30（週末18:00まで）"
-    },
-    "closed": {
-      "ko": "행사 기간 2026-12-10 ~ 12-13 (4일)",
-      "ja": "開催期間 2026年12月10日〜13日（4日間）"
-    },
-    "closedDays": [],
-    "fee": {
-      "ko": "현장 5,000원 · 사전등록 시 무료 (휴대폰 번호당 1명)",
-      "ja": "現地5,000ウォン・事前登録で無料（電話番号1つにつき1名）"
-    },
-    "cost": "low",
-    "ages": [
-      "infant",
-      "toddler"
-    ],
-    "themes": [
-      "season"
-    ],
-    "tags": [
-      "rain",
-      "baby",
-      "stroller"
-    ],
-    "baby": {
-      "ko": "컨벤션센터라 유모차 통로가 넓고 수유실이 있습니다.",
-      "ja": "コンベンションセンターでベビーカー通路が広く授乳室あり。"
-    },
-    "parking": {
-      "ko": "송도컨벤시아 주차장(4시간 12,000원 기준). 주말 오전 만차.",
-      "ja": "松島コンベンシア駐車場（4時間12,000ウォン基準）。週末午前は満車。"
-    },
-    "reserve": {
-      "req": true,
-      "url": "https://icbaby.co.kr/?main=0",
-      "note": {
-        "ko": "공식 홈페이지 사전등록 후 무료 입장",
-        "ja": "公式サイトで事前登録すると無料入場"
-      }
-    },
-    "desc": {
-      "ko": "송도컨벤시아에서 열리는 연말 육아 박람회. 출산·육아용품과 유아교육 브랜드가 모이고, 매일 선착순 사은품과 구매 영수증 이벤트가 있습니다. 집에서 가까워 반나절 들르기 좋습니다.",
-      "ja": "松島コンベンシアで開かれる年末の育児博覧会。出産・育児用品と幼児教育ブランドが集まり、毎日先着特典と購入レシート企画も。家から近く半日で立ち寄れます。"
-    },
-    "tip": {
-      "ko": "12월 10일~13일 나흘만 열립니다. 사전등록은 휴대폰 번호당 1명만 무료라 가족은 각자 신청하세요.",
-      "ja": "12月10〜13日の4日間のみ。事前登録は電話番号1つにつき1名無料なので家族は各自で登録を。"
-    },
-    "tips": [
-      {
-        "ko": "무료 입장은 사전등록자만이라 남편 것도 따로 신청해야 합니다.",
-        "ja": "無料入場は事前登録者のみ。夫の分も別途登録が必要。"
-      },
-      {
-        "ko": "주말은 18시까지 해 평일보다 오래 봅니다.",
-        "ja": "週末は18時までで平日より長く見られます。"
-      },
-      {
-        "ko": "송도컨벤시아는 주차비가 비싸 센트럴파크 쪽 대중교통도 고려하세요.",
-        "ja": "駐車料金が高いためセントラルパーク方面の公共交通も検討を。"
-      }
-    ],
-    "nearbyFood": [
-      {
-        "name": "밥상편지 송도",
-        "walk": {
-          "ko": "차 3분",
-          "ja": "車3分"
-        },
-        "note": {
-          "ko": "한식 백반. 아이와 무난한 메뉴입니다.",
-          "ja": "韓国式定食。子どもと食べやすい。"
-        }
-      }
+      "https://www.incheon.go.kr/ocean/OC030601",
+      "https://app.igogo.kr/explore/p/g753ffdc47aa9.html"
     ],
     "season": {
-      "start": "2026-12-10",
-      "end": "2026-12-13"
+      "start": "2027-01-12",
+      "end": "2027-01-30",
+      "title": {
+        "ko": "겨울방학 프로그램 '나의 바다'",
+        "ja": "冬休みプログラム「私の海」"
+      }
     },
-    "official": "https://icbaby.co.kr/?main=0",
-    "sources": [
-      "https://expo.kbizin.com/fair/217",
-      "https://showala.com/ex/ex_detail.php?idx=3518"
-    ],
-    "popularity": 58
+    "popularity": 72
   },
   {
     "id": "dinoworld",
@@ -4506,10 +4575,12 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "themes": [
@@ -4619,10 +4690,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "baby"
     ],
@@ -4722,10 +4795,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "baby": {
@@ -4793,6 +4868,117 @@ window.RKM_PLACES = [
     "popularity": 76
   },
   {
+    "id": "kids-world-songdo",
+    "region": "songdo",
+    "name": {
+      "ko": "2026 송도상상체험 키즈월드",
+      "ja": "2026 松島サンサン体験キッズワールド"
+    },
+    "addr": {
+      "ko": "인천광역시 연수구 센트럴로 123 송도컨벤시아 제1전시관",
+      "ja": "仁川広域市 延寿区 セントラル路 123 松島コンベンシア 第1展示場"
+    },
+    "lat": 37.38871,
+    "lng": 126.64684,
+    "hours": {
+      "ko": "2026-12-23~2027-03-01 매일 10:00~18:00 (입장 마감 17:00)",
+      "ja": "2026年12月23日〜2027年3月1日 毎日 10:00〜18:00（入場は17:00まで）"
+    },
+    "closed": {
+      "ko": "행사 기간 중 연중무휴 (2027-03-01 종료)",
+      "ja": "開催期間中は無休（2027年3月1日終了）"
+    },
+    "closedDays": [],
+    "fee": {
+      "ko": "성인 25,000원 · 어린이 35,000원 · 오후권(15시 이후 입장) 17,500원",
+      "ja": "大人25,000ウォン・子ども35,000ウォン・午後券（15時以降入場）17,500ウォン"
+    },
+    "cost": "high",
+    "ages": [
+      "toddler",
+      "kids"
+    ],
+    "tags": [
+      "rain",
+      "cold",
+      "dust"
+    ],
+    "baby": {
+      "ko": "송도컨벤시아 내 수유실·기저귀 교환대 이용. 유모차 통로는 넓지만 앉을 좌석은 거의 없습니다.",
+      "ja": "松島コンベンシア内の授乳室・おむつ替え台を利用。ベビーカー通路は広いですが座席はほとんどありません。"
+    },
+    "parking": {
+      "ko": "송도컨벤시아 지하주차장(유료). 퇴장 전 주차 할인 QR 적용 여부를 현장에서 확인하세요.",
+      "ja": "松島コンベンシア地下駐車場（有料）。出庫前に駐車割引QRの適用可否を現地で確認を。"
+    },
+    "reserve": {
+      "req": false,
+      "url": "",
+      "note": {
+        "ko": "현장 발권·온라인 예매 모두 가능(방문 전 예매 권장)",
+        "ja": "当日券・オンライン予約どちらも可（事前予約がおすすめ）"
+      }
+    },
+    "desc": {
+      "ko": "송도컨벤시아 제1전시관을 통째로 쓰는 겨울방학 한정 대형 실내 테마파크. 회전 짚라인, 튜브썰매, 대형 에어바운스, RC카·RC보트 체험 등 50여 종 놀이시설을 시간 제한 없이 즐깁니다. 한파와 미세먼지 걱정 없이 종일 뛰어놀 수 있는 송도 겨울방학 대표 실내 나들이입니다.",
+      "ja": "松島コンベンシア第1展示場を丸ごと使う冬季限定の大型屋内テーマパーク。回転ジップライン、チューブそり、大型エアバウンサー、RCカー・RCボート体験など約50種の遊具を時間制限なしで楽しめます。寒波や微細粉塵を気にせず一日中遊べる、松島の冬休みの定番室内スポットです。"
+    },
+    "tip": {
+      "ko": "오전에는 인기 놀이기구 줄이 길어 15시 이후 입장하는 오후권(17,500원)이 가성비가 좋습니다. 앉을 곳이 거의 없어 돗자리·간이테이블·여벌옷을 챙기세요.",
+      "ja": "午前は人気遊具の列が長いので、15時以降入場の午後券（17,500ウォン）がお得。座る場所がほぼないため、レジャーシート・簡易テーブル・着替えを持参しましょう。"
+    },
+    "caution": {
+      "ko": "외부 음식물 반입이 금지되어 있습니다. 24개월 이상에게 맞춰져 있고 일부 기구는 키·연령 제한이 있습니다.",
+      "ja": "外部の食べ物の持ち込みは禁止。24か月以上向けで、一部の遊具は身長・年齢制限があります。"
+    },
+    "official": "https://eventinside.co.kr/events/133",
+    "sources": [
+      "https://eventinside.co.kr/events/133",
+      "https://hokex.kr/events/songdo-convensia/355",
+      "https://ibol.kr/w/%EC%9D%B8%EC%B2%9C"
+    ],
+    "themes": [
+      "season",
+      "activity"
+    ],
+    "tips": [
+      {
+        "ko": "15시 이후 입장 오후권은 17,500원으로 전일권보다 40% 정도 저렴합니다.",
+        "ja": "15時以降入場の午後券は17,500ウォンで、全日券より約40%安いです。"
+      },
+      {
+        "ko": "앉을 곳이 거의 없어 돗자리·간이테이블·물티슈·여벌옷을 챙기면 편합니다.",
+        "ja": "座る場所がほとんどないので、レジャーシート・簡易テーブル・ウェットティッシュ・着替えがあると便利。"
+      },
+      {
+        "ko": "송도컨벤시아 주차장은 유료입니다. 7~8번 출입구가 제1전시관과 가깝고, 퇴장 전 할인 QR를 확인하세요.",
+        "ja": "松島コンベンシアの駐車場は有料。7〜8番出入口が第1展示場に近く、出庫前に割引QRを確認しましょう。"
+      }
+    ],
+    "nearbyFood": [
+      {
+        "name": "센트럴파크 몰 식당가",
+        "walk": {
+          "ko": "도보 5분",
+          "ja": "徒歩5分"
+        },
+        "note": {
+          "ko": "비·눈을 피해 실내로 이동할 수 있는 상가. 아기의자는 매장 확인.",
+          "ja": "雨・雪を避けて屋内移動できる商業施設。ベビーチェアは店舗確認。"
+        }
+      }
+    ],
+    "popularity": 78,
+    "season": {
+      "start": "2026-12-23",
+      "end": "2027-03-01",
+      "title": {
+        "ko": "송도상상체험 키즈월드",
+        "ja": "松島サンサン体験キッズワールド"
+      }
+    }
+  },
+  {
     "id": "nibr",
     "region": "oldtown",
     "name": {
@@ -4823,7 +5009,7 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "animal",
@@ -4831,6 +5017,8 @@ window.RKM_PLACES = [
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller",
       "hidden"
@@ -4914,10 +5102,12 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "reserve"
     ],
@@ -5028,13 +5218,15 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "activity"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller"
     ],
@@ -5129,13 +5321,15 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "animal"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller"
     ],
@@ -5226,13 +5420,15 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "animal"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller"
     ],
@@ -5324,13 +5520,15 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "animal"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller"
     ],
@@ -5423,14 +5621,17 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "experience",
-      "museum"
+      "museum",
+      "season"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "baby",
       "stroller"
@@ -5471,6 +5672,10 @@ window.RKM_PLACES = [
       {
         "ko": "매월 마지막 주 수요일은 개인 요금 50% 할인(문화가 있는 날)입니다.",
         "ja": "毎月最終水曜は個人料金50%割引（文化の日）。"
+      },
+      {
+        "ko": "겨울방학 '사이언스 그리팅스' 프로그램: 12/15~27 크리스마스 선물 보따리 Sci-POP 2.0, 1/2~3 '붉은 양이 갖고 싶은 선물', 1/8~10 '수상한 자연사관2' 모두 현장 무료.",
+        "ja": "冬休み「サイエンス・グリーティングス」：12/15〜27 クリスマス贈り物袋Sci-POP 2.0、1/2〜3「赤い羊が欲しいプレゼント」、1/8〜10「怪しい自然史館2」はいずれも当日無料。"
       }
     ],
     "nearbyFood": [
@@ -5493,8 +5698,17 @@ window.RKM_PLACES = [
     "official": "https://www.sciencecenter.go.kr/gnsm/",
     "sources": [
       "https://www.sciencecenter.go.kr/gnsm/reservation/personal-services",
-      "https://www.sciencecenter.go.kr/gnsm/exhibit/child"
+      "https://www.sciencecenter.go.kr/gnsm/exhibit/child",
+      "https://loveourlittles.com/%ea%b2%a8%ec%9a%b8%eb%b0%a9%ed%95%99-%eb%b0%95%eb%ac%bc%ea%b4%80-%ea%b3%bc%ed%95%99%ea%b4%80/"
     ],
+    "season": {
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "title": {
+        "ko": "사이언스 그리팅스 겨울 프로그램",
+        "ja": "サイエンス・グリーティングス 冬プログラム"
+      }
+    },
     "popularity": 87
   },
   {
@@ -5529,7 +5743,7 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "experience",
@@ -5537,6 +5751,8 @@ window.RKM_PLACES = [
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "baby",
       "stroller"
@@ -5630,13 +5846,14 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "experience"
     ],
     "tags": [
       "rain",
+      "dust",
       "hidden"
     ],
     "baby": {
@@ -5733,7 +5950,7 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "experience",
@@ -5741,6 +5958,8 @@ window.RKM_PLACES = [
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "baby",
       "stroller",
@@ -5834,13 +6053,15 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "season"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller",
       "hidden"
@@ -5946,7 +6167,7 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "season",
@@ -5954,6 +6175,8 @@ window.RKM_PLACES = [
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller"
     ],
@@ -6048,7 +6271,7 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "season",
@@ -6056,6 +6279,8 @@ window.RKM_PLACES = [
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller"
     ],
@@ -6151,13 +6376,15 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "season"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller"
     ],
@@ -6253,13 +6480,15 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "season"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller"
     ],
@@ -6353,10 +6582,12 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "reserve"
     ],
@@ -6467,10 +6698,12 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "themes": [
@@ -6580,10 +6813,12 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "themes": [
@@ -6694,10 +6929,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "hidden"
     ],
@@ -6807,10 +7044,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "baby",
       "hidden"
@@ -6909,10 +7148,11 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
-      "rain"
+      "rain",
+      "cold"
     ],
     "baby": {
       "ko": "수유실·기저귀 교대대 확인되지 않음 — 방문 전 매장 확인",
@@ -7008,10 +7248,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "baby"
     ],
@@ -7110,10 +7352,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "baby"
     ],
@@ -7213,10 +7457,12 @@ window.RKM_PLACES = [
     },
     "cost": "high",
     "ages": [
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve"
     ],
     "baby": {
@@ -7285,6 +7531,348 @@ window.RKM_PLACES = [
     "popularity": 82
   },
   {
+    "id": "eco-xmas-gwangmyeong",
+    "region": "gyeonggi-south",
+    "name": {
+      "ko": "광명업사이클아트센터 2026 에코 크리스마스",
+      "ja": "光明アップサイクルアートセンター 2026 エコ・クリスマス"
+    },
+    "addr": {
+      "ko": "경기도 광명시 오리로 703 (하안동)",
+      "ja": "京畿道 光明市 オリ路 703（ハアン洞）"
+    },
+    "lat": 37.46373,
+    "lng": 126.87035,
+    "hours": {
+      "ko": "화~일 10:00~18:00 · 에코 공동 트리 만들기 상시 참여",
+      "ja": "火〜日 10:00〜18:00・エコ共同ツリー作りは随時参加"
+    },
+    "closed": {
+      "ko": "월요일, 12/25(성탄절), 1/1(신정), 관공서 공휴일",
+      "ja": "月曜、12月25日（クリスマス）、1月1日（元日）、公休日"
+    },
+    "closedDays": [
+      1
+    ],
+    "fee": {
+      "ko": "무료",
+      "ja": "無料"
+    },
+    "cost": "free",
+    "ages": [
+      "toddler",
+      "kids"
+    ],
+    "tags": [
+      "rain",
+      "cold",
+      "dust",
+      "hidden"
+    ],
+    "baby": {
+      "ko": "업사이클 체험은 연령 제한 없이 누구나 참여 가능. 유모차·수유실은 방문 전 확인하세요.",
+      "ja": "アップサイクル体験は年齢制限なく誰でも参加可。ベビーカー・授乳室は事前確認を。"
+    },
+    "parking": {
+      "ko": "1시간 무료, 2시간 30분까지 500원, 이후 30분당 500원",
+      "ja": "1時間無料、2時間30分まで500ウォン、以降30分ごと500ウォン"
+    },
+    "reserve": {
+      "req": false,
+      "url": "https://upcycle.gm.go.kr/ko/index.do",
+      "note": {
+        "ko": "에코 공동 트리 만들기는 상시 참여. 정규 클래스는 홈페이지 신청(무료)",
+        "ja": "エコ共同ツリー作りは随時参加。定期クラスはホームページから申込（無料）"
+      }
+    },
+    "desc": {
+      "ko": "버려진 자원을 새 가치로 바꾸는 업사이클 센터의 겨울 행사. 1층 로비에서 업사이클 오너먼트를 만들어 공동 트리를 완성하는 체험이 2027-01-31까지 열리고, 크리스마스 업사이클 빌리지·에코 키친 클래스도 함께 진행합니다. 무료이고 어린이도 참여할 수 있어 겨울 실내 체험으로 좋습니다.",
+      "ja": "捨てられた資源に新しい価値を与えるアップサイクルセンターの冬イベント。1階ロビーでアップサイクル装飾を作って共同ツリーを完成させる体験が2027年1月31日まで開かれ、クリスマス・アップサイクル・ビレッジやエコ・キッチンのクラスも実施。無料で子どもも参加でき、冬の屋内体験にぴったりです。"
+    },
+    "tip": {
+      "ko": "1층 로비의 에코 공동 트리 만들기는 예약 없이 상시 참여입니다. 정규 클래스 일정은 끝났을 수 있으니 방문 전 공지를 확인하세요.",
+      "ja": "1階ロビーのエコ共同ツリー作りは予約不要で随時参加。定期クラスの日程は終了している場合があるので事前に告知を確認を。"
+    },
+    "caution": {
+      "ko": "12/25(성탄절)과 1/1(신정)은 휴관합니다. 가학동 구센터가 아니라 오리로 703(하안동) 본관입니다.",
+      "ja": "12月25日と1月1日は休館。カハクドンの旧センターではなくオリ路703（ハアン洞）の本館です。"
+    },
+    "official": "https://upcycle.gm.go.kr/ko/index.do",
+    "sources": [
+      "https://upcycle.gm.go.kr/bbs/view.do?key=2401110043&pageIndex=1&pstSn=2612020001",
+      "https://ggzine.com/17836"
+    ],
+    "themes": [
+      "season",
+      "experience"
+    ],
+    "tips": [
+      {
+        "ko": "에코 공동 트리 만들기는 1층 로비에서 예약 없이 무료로 상시 참여할 수 있습니다.",
+        "ja": "エコ共同ツリー作りは1階ロビーで予約不要・無料・随時参加できます。"
+      },
+      {
+        "ko": "주차는 1시간 무료, 2시간 30분까지 500원입니다.",
+        "ja": "駐車は1時間無料、2時間30分まで500ウォン。"
+      },
+      {
+        "ko": "12/25와 1/1은 휴관합니다. 정규 클래스는 홈페이지 [체험교육] 게시판에서 신청합니다.",
+        "ja": "12/25と1/1は休館。定期クラスはホームページの［体験教育］掲示板から申し込みます。"
+      }
+    ],
+    "nearbyFood": [
+      {
+        "name": "광명시민체육관 주변 식당가",
+        "walk": {
+          "ko": "도보 5분",
+          "ja": "徒歩5分"
+        },
+        "note": {
+          "ko": "하안동 먹자골목까지 차로 5분. 센터 안에는 간식만 있습니다.",
+          "ja": "ハアン洞の食堂街まで車で5分。センター内は軽食のみです。"
+        }
+      }
+    ],
+    "popularity": 52,
+    "season": {
+      "start": "2026-12-10",
+      "end": "2027-01-31",
+      "title": {
+        "ko": "2026 에코 크리스마스",
+        "ja": "2026 エコ・クリスマス"
+      }
+    }
+  },
+  {
+    "id": "organic681",
+    "region": "gyeonggi-south",
+    "name": {
+      "ko": "경기유기농문화체험센터 겨울 짚풀공예",
+      "ja": "京畿有機農文化体験センター 冬のわら細工体験"
+    },
+    "addr": {
+      "ko": "경기도 광주시 곤지암읍 경충대로 725",
+      "ja": "京畿道 広州市 昆池岩邑 京忠大路 725"
+    },
+    "lat": 37.35257,
+    "lng": 127.32974,
+    "hours": {
+      "ko": "화~일 10:00~17:30 (입장 마감 17:00) · 체험은 12/18~1/30 매주 금·토 14:00~16:00",
+      "ja": "火〜日 10:00〜17:30（入場は17:00まで）・体験は12/18〜1/30の毎週金・土 14:00〜16:00"
+    },
+    "closed": {
+      "ko": "매주 월요일, 12/25, 1/1 (체험 제외일)",
+      "ja": "毎週月曜、12月25日、1月1日（体験休み）"
+    },
+    "closedDays": [
+      1
+    ],
+    "fee": {
+      "ko": "무료 (체험·관람 모두)",
+      "ja": "無料（体験・観覧とも）"
+    },
+    "cost": "free",
+    "ages": [
+      "kids"
+    ],
+    "tags": [
+      "rain",
+      "cold",
+      "dust",
+      "reserve",
+      "hidden"
+    ],
+    "baby": {
+      "ko": "초등 5학년 이상 대상 체험이라 영유아는 참여할 수 없습니다. 전시체험관은 가족 동반 관람 가능.",
+      "ja": "小学5年生以上の体験のため乳幼児は参加できません。展示体験館は家族で見学できます。"
+    },
+    "parking": {
+      "ko": "주차장 있음(무료)",
+      "ja": "駐車場あり（無料）"
+    },
+    "reserve": {
+      "req": true,
+      "url": "https://booking.naver.com/booking/12/bizes/1764894",
+      "note": {
+        "ko": "네이버 예약 선착순, 회차 16명, 1인 1회·최대 2매",
+        "ja": "Naver予約で先着、各回16人、1人1回・最大2枚"
+      }
+    },
+    "desc": {
+      "ko": "경기도농수산진흥원이 운영하는 유기농 문화체험 공간. 12/18부터 1/30까지 매주 금·토에 볏짚을 이용한 크리스마스 리스·짚풀 염소 인형·새해 금줄·복조리·모시 빗자루 등을 만드는 겨울방학 무료 체험을 엽니다. 초등학교 5학년 이상이면 누구나 참여할 수 있습니다.",
+      "ja": "京畿道農水産振興院が運営する有機農文化体験施設。12月18日〜1月30日の毎週金・土、わらでクリスマスリース・わら細工のヤギ人形・新年の禁縄・福笊・麻ほうきなどを作る冬休みの無料体験を開催。小学5年生以上なら誰でも参加できます。"
+    },
+    "tip": {
+      "ko": "체험은 회차당 16명 선착순이라 네이버 예약이 필수입니다. 1인 1회 원칙이고, 초등 5학년 이상만 참여할 수 있습니다.",
+      "ja": "体験は各回16人の先着なのでNaver予約が必須。1人1回までで、小学5年生以上のみ参加できます。"
+    },
+    "caution": {
+      "ko": "대상 연령(초등 5학년 이상)이 아니면 보호자 동반으로도 참여할 수 없습니다.",
+      "ja": "対象年齢（小学5年生以上）でないと保護者同伴でも参加できません。"
+    },
+    "official": "https://gafi.or.kr/",
+    "sources": [
+      "https://gafi.or.kr/web/board/boardContentsView.do?board_id=38&contents_id=a53e4bddeb7f4163aff886893c589d4e&menu_id=2375a33e49c04732abc260975108c073",
+      "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=72226"
+    ],
+    "themes": [
+      "season",
+      "experience"
+    ],
+    "tips": [
+      {
+        "ko": "체험은 12/18~1/30 매주 금·토 14:00~16:00, 회차 16명. 네이버 예약 선착순이고 1인 1회만 가능합니다.",
+        "ja": "体験は12/18〜1/30の毎週金・土14:00〜16:00、各回16人。Naver予約の先着で1人1回まで。"
+      },
+      {
+        "ko": "12/25(크리스마스)와 1/1(새해)은 체험을 운영하지 않습니다.",
+        "ja": "12月25日と1月1日は体験を行いません。"
+      },
+      {
+        "ko": "같은 건물 1층에 유기농 전시체험관과 마켓경기 직매장이 있고 관람은 무료입니다.",
+        "ja": "同じ建物の1階に有機農の展示体験館とマーケット京畿の直売所があり、見学は無料です。"
+      }
+    ],
+    "nearbyFood": [
+      {
+        "name": "곤지암도자공원 주변",
+        "walk": {
+          "ko": "도보 10분",
+          "ja": "徒歩10分"
+        },
+        "note": {
+          "ko": "센터 인근에 곤지암도자공원과 놀이터가 있어 체험 뒤 산책하기 좋습니다.",
+          "ja": "センター近くに昆池岩陶磁公園と遊び場があり、体験のあとの散歩に良いです。"
+        }
+      }
+    ],
+    "popularity": 46,
+    "season": {
+      "start": "2026-12-18",
+      "end": "2027-01-30",
+      "title": {
+        "ko": "풀과 짚, 다시 – 계절을 엮다",
+        "ja": "草とわら、再び — 季節を編む"
+      }
+    }
+  },
+  {
+    "id": "mmca-senses",
+    "region": "gyeonggi-south",
+    "name": {
+      "ko": "국립현대미술관 과천 어린이미술관 오~감각미술관",
+      "ja": "国立現代美術館 果川 子ども美術館 オ〜感覚美術館"
+    },
+    "addr": {
+      "ko": "경기도 과천시 광명로 313 국립현대미술관 과천관 1층",
+      "ja": "京畿道 果川市 光明路 313 国立現代美術館 果川館 1階"
+    },
+    "lat": 37.43104,
+    "lng": 127.01996,
+    "hours": {
+      "ko": "화~일 10:00~17:30 (입장 마감 17:20)",
+      "ja": "火〜日 10:00〜17:30（入場は17:20まで）"
+    },
+    "closed": {
+      "ko": "매주 월요일, 1월 1일",
+      "ja": "毎週月曜、1月1日"
+    },
+    "closedDays": [
+      1
+    ],
+    "fee": {
+      "ko": "무료 (어린이미술관 전시)",
+      "ja": "無料（子ども美術館の展示）"
+    },
+    "cost": "free",
+    "ages": [
+      "infant",
+      "toddler",
+      "kids"
+    ],
+    "tags": [
+      "rain",
+      "cold",
+      "dust",
+      "stroller",
+      "hidden"
+    ],
+    "baby": {
+      "ko": "1층 코트룸 데스크에서 유모차 대여·보관(7대), 1층 여자화장실 안쪽과 어린이미술관 안에 수유실·기저귀 교환대·전자레인지가 있는 아기쉼터가 있습니다.",
+      "ja": "1階コートルームデスクでベビーカー貸出・預かり（7台）、1階女子トイレ奥と子ども美術館内に授乳室・おむつ替え台・電子レンジのある赤ちゃん休憩所があります。"
+    },
+    "parking": {
+      "ko": "과천관 주차장(유료, 1일 최대 13,000원). 주말엔 4호선 대공원역 무료 셔틀버스가 편합니다.",
+      "ja": "果川館駐車場（有料、1日最大13,000ウォン）。週末は4号線大公園駅の無料シャトルバスが便利です。"
+    },
+    "reserve": {
+      "req": false,
+      "url": "",
+      "note": {
+        "ko": "개인은 예약 없이 관람(10인 이상 단체만 예약)",
+        "ja": "個人は予約不要（10人以上の団体のみ予約）"
+      }
+    },
+    "desc": {
+      "ko": "국립현대미술관 과천관 1층 어린이미술관에서 2027-02-21까지 여는 참여형 전시. 눈·코·입·귀·손의 오감으로 현대미술을 온몸으로 만지고 느끼며, 정해진 동선 없이 자유롭게 탐색합니다. 어린이미술관 전시는 무료입니다.",
+      "ja": "国立現代美術館 果川館1階の子ども美術館で2027年2月21日まで開催中の参加型展示。目・鼻・口・耳・手の五感で現代美術を全身で感じ、決まった順路なしに自由に探検できます。子ども美術館の展示は無料です。"
+    },
+    "tip": {
+      "ko": "어린이미술관 전시는 무료지만 과천관의 다른 전시는 관람권 3,000원입니다. 입장은 17:20에 마감합니다.",
+      "ja": "子ども美術館は無料ですが、果川館の他の展示は観覧券3,000ウォン。入場は17:20までです。"
+    },
+    "caution": {
+      "ko": "월요일과 1월 1일 휴관. 연말연시 임시 휴관 공지가 없는지 방문 전 확인하세요.",
+      "ja": "月曜と1月1日は休館。年末年始の臨時休館の告知がないか事前確認を。"
+    },
+    "official": "https://www.mmca.go.kr/visitingInfo/childArtMuseumInfo.do",
+    "sources": [
+      "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhId=202603240002068",
+      "https://mmca.go.kr/gwacheon/viewingInfo/infant.do"
+    ],
+    "themes": [
+      "season",
+      "museum",
+      "experience"
+    ],
+    "tips": [
+      {
+        "ko": "《오~감각미술관》은 어린이미술관 전시라 무료, 개인은 예약 없이 관람합니다.",
+        "ja": "《オ〜感覚美術館》は子ども美術館の展示で無料、個人は予約不要で観覧できます。"
+      },
+      {
+        "ko": "1층 코트룸 데스크에서 유모차를 빌리고, 어린이미술관 안 아기쉼터에서 수유·기저귀 교환을 할 수 있습니다.",
+        "ja": "1階コートルームデスクでベビーカーを借り、子ども美術館内の赤ちゃん休憩所で授乳・おむつ替えができます。"
+      },
+      {
+        "ko": "4호선 대공원역 4번 출구 쪽 무료 셔틀버스를 타면 주말 주차 혼잡을 피할 수 있습니다.",
+        "ja": "4号線大公園駅4番出口側の無料シャトルバスを使うと、週末の駐車混雑を避けられます。"
+      }
+    ],
+    "nearbyFood": [
+      {
+        "name": "과천관 도시락 쉘터",
+        "walk": {
+          "ko": "도보 1분",
+          "ja": "徒歩1分"
+        },
+        "note": {
+          "ko": "어린이미술관 안에 도시락 쉘터가 있어 간단한 식사가 가능합니다. 음식은 전시장 밖에서.",
+          "ja": "子ども美術館内に弁当休憩所があり簡単な食事が可能。食事は展示室の外で。"
+        }
+      }
+    ],
+    "popularity": 60,
+    "season": {
+      "start": "2026-04-30",
+      "end": "2027-02-21",
+      "title": {
+        "ko": "오~감각미술관",
+        "ja": "オ〜感覚美術館"
+      }
+    }
+  },
+  {
     "id": "onemount-snow",
     "region": "gyeonggi-north",
     "name": {
@@ -7313,7 +7901,7 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "activity",
@@ -7321,6 +7909,7 @@ window.RKM_PLACES = [
     ],
     "tags": [
       "rain",
+      "dust",
       "baby"
     ],
     "baby": {
@@ -7419,13 +8008,15 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "animal"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller"
     ],
@@ -7517,13 +8108,15 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "season"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller"
     ],
@@ -7601,107 +8194,6 @@ window.RKM_PLACES = [
     "popularity": 78
   },
   {
-    "id": "kintex-mombaby",
-    "region": "gyeonggi-north",
-    "name": {
-      "ko": "제55회 맘앤베이비엑스포 (킨텍스)",
-      "ja": "第55回 マム＆ベビーエキスポ（KINTEX）"
-    },
-    "addr": {
-      "ko": "경기도 고양시 일산서구 킨텍스로 217-59 킨텍스 제2전시장 10홀",
-      "ja": "京畿道 高陽市 一山西区 KINTEX路217-59 KINTEX第2展示場10ホール"
-    },
-    "lat": 37.66453,
-    "lng": 126.7418,
-    "hours": {
-      "ko": "10:00~18:00 (입장 마감 17:30)",
-      "ja": "10:00〜18:00（入場17:30まで）"
-    },
-    "closed": {
-      "ko": "행사 기간 2026-11-26 ~ 11-29 (4일)",
-      "ja": "開催期間 2026年11月26日〜29日（4日間）"
-    },
-    "closedDays": [],
-    "fee": {
-      "ko": "10,000원 · 사전등록·현장 회원등록 시 무료 · 만 15세 미만·65세 이상 무료",
-      "ja": "10,000ウォン・事前登録・現地会員登録で無料・15歳未満・65歳以上無料"
-    },
-    "cost": "low",
-    "ages": [
-      "infant",
-      "toddler"
-    ],
-    "themes": [
-      "season"
-    ],
-    "tags": [
-      "rain",
-      "baby",
-      "stroller"
-    ],
-    "baby": {
-      "ko": "유모차 대여와 수유실이 있는 전시장입니다. 통로가 넓습니다.",
-      "ja": "ベビーカー貸出・授乳室のある展示場。通路が広い。"
-    },
-    "parking": {
-      "ko": "킨텍스 주차장(4시간 기준 요금). 주말 오전 만차.",
-      "ja": "KINTEX駐車場（4時間基準料金）。週末午前は満車。"
-    },
-    "reserve": {
-      "req": true,
-      "url": "https://www.momnbabyexpo.co.kr/",
-      "note": {
-        "ko": "홈페이지 무료 사전등록 후 QR 입장 (재입장은 사전등록자만)",
-        "ja": "公式サイトで無料事前登録しQR入場（再入場は事前登録者のみ）"
-      }
-    },
-    "desc": {
-      "ko": "임신·출산·육아용품 브랜드가 총출동하는 국내 최대 육아 박람회. 유모차·카시트·이유식·교구를 직접 비교할 수 있고, 무료 사전등록으로 입장료를 아낄 수 있습니다.",
-      "ja": "妊娠・出産・育児用品ブランドが集まる国内最大の育児博覧会。ベビーカー・チャイルドシート・離乳食・教材を比較でき、無料事前登録で入場料を節約。"
-    },
-    "tip": {
-      "ko": "11월 29일에 끝납니다. 무료 입장은 사전등록자만이라 미리 신청하세요.",
-      "ja": "11月29日まで。無料入場は事前登録者のみなので早めに登録を。"
-    },
-    "tips": [
-      {
-        "ko": "다시 입장은 사전등록자만 가능합니다. 입장권 구매자는 재입장이 안 됩니다.",
-        "ja": "再入場は事前登録者のみ。購入者は再入場不可。"
-      },
-      {
-        "ko": "15세 미만은 무료라 아이는 증빙 없이 들어갑니다.",
-        "ja": "15歳未満は無料で子どもは証明不要。"
-      },
-      {
-        "ko": "주말은 오전 10시 개장 직후가 덜 붐빕니다.",
-        "ja": "週末は10時開場直後が比較的空いています。"
-      }
-    ],
-    "nearbyFood": [
-      {
-        "name": "솥내음 일산킨텍스지점 (스타필드 2층)",
-        "walk": {
-          "ko": "차 5분",
-          "ja": "車5分"
-        },
-        "note": {
-          "ko": "한식 솥밥. 박람회 후 식사 동선이 짧습니다.",
-          "ja": "韓国式釜飯。展示会後の食事動線が短い。"
-        }
-      }
-    ],
-    "season": {
-      "start": "2026-11-26",
-      "end": "2026-11-29"
-    },
-    "official": "https://www.kintex.com/web/ko/event/list.do",
-    "sources": [
-      "https://expo.kbizin.com/fair/101",
-      "https://www.kintex.com/web/ko/event/list.do"
-    ],
-    "popularity": 60
-  },
-  {
     "id": "paju-forest-wisdom",
     "region": "gyeonggi-north",
     "name": {
@@ -7731,13 +8223,15 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "library"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "stroller",
       "hidden"
@@ -7832,7 +8326,7 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "experience",
@@ -7840,6 +8334,8 @@ window.RKM_PLACES = [
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "baby",
       "stroller"
@@ -7931,13 +8427,15 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "activity"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby"
     ],
     "baby": {
@@ -8044,10 +8542,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "themes": [
@@ -8156,10 +8656,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "baby"
     ],
@@ -8258,10 +8760,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "baby",
       "hidden"
@@ -8360,10 +8864,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "baby"
     ],
@@ -8461,10 +8967,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "baby"
     ],
@@ -8561,10 +9069,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "baby": {
@@ -8661,13 +9171,15 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "season"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "baby",
       "stroller"
@@ -8778,7 +9290,7 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "season",
@@ -8786,6 +9298,7 @@ window.RKM_PLACES = [
     ],
     "tags": [
       "rain",
+      "cold",
       "stroller"
     ],
     "baby": {
@@ -8882,13 +9395,14 @@ window.RKM_PLACES = [
     },
     "cost": "high",
     "ages": [
-      "kid"
+      "kids"
     ],
     "themes": [
       "activity"
     ],
     "tags": [
-      "rain"
+      "rain",
+      "dust"
     ],
     "baby": {
       "ko": "36개월 미만은 입장할 수 없습니다. 2020년생은 보호자와 함께 입장합니다.",
@@ -8984,10 +9498,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "baby",
       "stroller"
@@ -9090,10 +9606,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve"
     ],
     "parking": {
@@ -9197,10 +9715,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "baby"
     ],
@@ -9253,6 +9773,10 @@ window.RKM_PLACES = [
       {
         "ko": "박물관 안에 주차장이 없어 경복궁·정부서울청사 주변 공영주차장을 이용해야 합니다.",
         "ja": "館内に駐車場がなく景福宮・政府ソウル庁舎周辺の公共駐車場を利用。"
+      },
+      {
+        "ko": "상설전시관 1은 전시 개편을 마치고 2026-12-22 재개관합니다.",
+        "ja": "常設展示館1は展示改編を終え2026年12月22日に再開します。"
       }
     ],
     "nearbyFood": [
@@ -9312,10 +9836,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "baby": {
@@ -9421,10 +9947,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "stroller"
     ],
@@ -9532,10 +10060,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -9604,10 +10134,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden",
       "stroller"
     ],
@@ -9710,10 +10242,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden",
       "stroller"
     ],
@@ -9819,10 +10353,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "baby",
       "hidden",
       "stroller"
@@ -9853,7 +10389,8 @@ window.RKM_PLACES = [
     },
     "official": "https://nlcy.go.kr/NLCY/contents/C50201000000.do",
     "sources": [
-      "https://nlcy.go.kr/NLCY/contents/C50201000000.do"
+      "https://nlcy.go.kr/NLCY/contents/C50201000000.do",
+      "https://withsailing.com/articles/cmxnpuxzy0d087wccba4mjhae"
     ],
     "themes": [
       "library"
@@ -9870,6 +10407,10 @@ window.RKM_PLACES = [
       {
         "ko": "이용증은 1층 어린이자료실에서 바로 발급됩니다. 신분증을 챙기세요.",
         "ja": "利用証は1階子ども資料室ですぐ発行。身分証を持参しましょう。"
+      },
+      {
+        "ko": "2027 겨울방학 프로그램이 1/4~1/30 무료로 열립니다(동화구연·영어 그림책·겨울독서교실 1/4~8·인형극 1/30). 홈페이지 '함께하는 프로그램'에서 신청.",
+        "ja": "2027年冬休みプログラムが1月4日〜30日に無料開催（お話会・英語絵本・冬読書教室1/4〜8・人形劇1/30）。ホームページ「共に楽しむプログラム」から申込。"
       }
     ],
     "nearbyFood": [
@@ -9930,10 +10471,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden",
       "stroller"
     ],
@@ -10036,10 +10579,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden",
       "stroller"
     ],
@@ -10146,10 +10691,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden",
       "stroller"
     ],
@@ -10193,6 +10740,10 @@ window.RKM_PLACES = [
       {
         "ko": "백제여행관은 선착순 입장이라 오전에 먼저 가는 편이 좋습니다.",
         "ja": "百済旅行館は先着入場なので午前に先に行くのが良いです。"
+      },
+      {
+        "ko": "이름이 비슷한 서울백제어린이박물관은 올림픽공원 북2문(올림픽로 424)에 있는 별도 박물관입니다.",
+        "ja": "名前の似たソウル百済子ども博物館はオリンピック公園 北2門（オリンピック路424）にある別の博物館です。"
       }
     ],
     "nearbyFood": [
@@ -10252,10 +10803,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden",
       "stroller"
     ],
@@ -10325,10 +10878,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "parking": {
@@ -10358,10 +10913,12 @@ window.RKM_PLACES = [
     "official": "https://botanicpark.seoul.go.kr",
     "sources": [
       "https://korean.visitseoul.net/nature/KOP027397",
-      "https://www.make2t.kr/2026/11/seoul-botanic-park-greenhouse-hours-parking-2026.html"
+      "https://www.make2t.kr/2026/11/seoul-botanic-park-greenhouse-hours-parking-2026.html",
+      "https://mediahub.seoul.go.kr/archives/2020083"
     ],
     "themes": [
-      "animal"
+      "animal",
+      "season"
     ],
     "tips": [
       {
@@ -10375,6 +10932,10 @@ window.RKM_PLACES = [
       {
         "ko": "온실은 따뜻해 겨울에 좋지만 실내외 온도차가 커 겉옷을 벗고 입기 편하게 하세요.",
         "ja": "温室は暖かく冬に良いですが内外の温度差が大きいので脱ぎ着しやすく。"
+      },
+      {
+        "ko": "전시온실 겨울전시 '겨울과 식물사이'는 2027-01-31까지. 성인 5,000원, 씨앗도서관·정원지원실 전시는 무료(12/1~2/28). 16:00 입장 마감.",
+        "ja": "展示温室の冬展示「冬と植物のあいだ」は2027年1月31日まで。大人5,000ウォン、種図書館・庭園支援室の展示は無料（12/1〜2/28）。入場は16:00まで。"
       }
     ],
     "nearbyFood": [
@@ -10401,6 +10962,14 @@ window.RKM_PLACES = [
         }
       }
     ],
+    "season": {
+      "start": "2026-11-13",
+      "end": "2027-01-31",
+      "title": {
+        "ko": "겨울과 식물사이",
+        "ja": "冬と植物のあいだ"
+      }
+    },
     "popularity": 70
   },
   {
@@ -10434,10 +11003,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -10543,10 +11114,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -10610,10 +11183,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -10713,13 +11288,15 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "animal"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "baby": {
@@ -10813,13 +11390,15 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "animal"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "baby": {
@@ -10913,13 +11492,15 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "experience"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve"
     ],
     "baby": {
@@ -11013,13 +11594,15 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "activity"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "baby": {
@@ -11124,10 +11707,12 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "baby": {
@@ -11197,6 +11782,234 @@ window.RKM_PLACES = [
     "popularity": 90
   },
   {
+    "id": "dima-baekje",
+    "region": "seoul-gangnam",
+    "name": {
+      "ko": "서울백제어린이박물관 DIMA 빙하기 탐험",
+      "ja": "ソウル百済子ども博物館 DIMA 氷河期探検"
+    },
+    "addr": {
+      "ko": "서울특별시 송파구 올림픽로 424 (올림픽공원 북2문)",
+      "ja": "ソウル特別市 松坡区 オリンピック路 424（オリンピック公園 北2門）"
+    },
+    "lat": 37.5238,
+    "lng": 127.12443,
+    "hours": {
+      "ko": "평일 09:00~18:00 (입장 마감 17:30) · 주말·공휴일 09:30~17:30 (회차별 60분, 6회)",
+      "ja": "平日 09:00〜18:00（入場は17:30まで）・週末・祝日 09:30〜17:30（各回60分、6回）"
+    },
+    "closed": {
+      "ko": "매주 월요일(공휴일이면 개관), 1월 1일",
+      "ja": "毎週月曜（祝日なら開館）、1月1日"
+    },
+    "closedDays": [
+      1
+    ],
+    "fee": {
+      "ko": "무료 (상설전·특별전 모두)",
+      "ja": "無料（常設展・特別展とも）"
+    },
+    "cost": "free",
+    "ages": [
+      "toddler",
+      "kids"
+    ],
+    "tags": [
+      "rain",
+      "cold",
+      "dust",
+      "reserve",
+      "hidden"
+    ],
+    "baby": {
+      "ko": "유모차는 전시실에 반입할 수 없어 로비에 보관해야 합니다. 전시장 안 음식물 반입 금지.",
+      "ja": "ベビーカーは展示室に持ち込めずロビーに置きます。展示室への飲食物の持ち込みは禁止。"
+    },
+    "parking": {
+      "ko": "올림픽공원 북2문 P4 주차장(유료, 승용차 10분당 600원).",
+      "ja": "オリンピック公園 北2門 P4駐車場（有料、乗用車10分ごと600ウォン）。"
+    },
+    "reserve": {
+      "req": true,
+      "url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240429112658694635",
+      "note": {
+        "ko": "주말·공휴일은 회차별 사전예약(서울시 공공서비스예약), 평일은 현장 자율관람. 회차 10분 전 현장접수 10명.",
+        "ja": "週末・祝日は回ごとの事前予約（ソウル市公共サービス予約）、平日は当日自由観覧。各回10分前に当日受付10人。"
+      }
+    },
+    "desc": {
+      "ko": "올림픽공원 북2문 안, 옛 몽촌역사관 자리의 어린이박물관. 2026-11-17부터 2027-03-07까지 아기 매머드 '디마'와 빙하기의 자연을 탐험하는 특별전 《DIMA》를 무료로 엽니다. 상설전 '슝슝! 백제로!'와 함께 보면 반나절이 훅 갑니다.",
+      "ja": "オリンピック公園 北2門すぐ、旧モンチョン歴史館の場所にある子ども博物館。2026年11月17日〜2027年3月7日、赤ちゃんマンモス「ディマ」と氷河期の自然を探検する特別展《DIMA》を無料で開催。常設展「シュンシュン！百済へ！」と合わせて半日楽しめます。"
+    },
+    "tip": {
+      "ko": "평일은 현장 자율관람, 주말·공휴일은 회차별 예약제입니다. 이름이 비슷한 한성백제박물관(위례성대로)과 다른 곳이니 올림픽공원 북2문으로 가세요.",
+      "ja": "平日は当日自由観覧、週末・祝日は回ごとの予約制。名前の似た漢城百済博物館（慰礼城大路）とは別の場所なので、オリンピック公園 北2門へ。"
+    },
+    "caution": {
+      "ko": "만 12세 이하 어린이 동반 가족만 예약·관람할 수 있고, 어른끼리는 입장할 수 없습니다.",
+      "ja": "12歳以下の子ども連れの家族のみ予約・観覧できます。大人だけでは入場できません。"
+    },
+    "official": "https://baekjemuseum.seoul.go.kr/dreamvillage/index.jsp",
+    "sources": [
+      "https://baekjemuseum.seoul.go.kr/dreamvillage/board/notice/index.jsp?boardid=SDM0401000000&mmode=content&mpid=SDM0401000000&pid=23671&skin=notice",
+      "https://mediahub.seoul.go.kr/archives/2020125"
+    ],
+    "themes": [
+      "season",
+      "museum"
+    ],
+    "tips": [
+      {
+        "ko": "특별전 《DIMA》는 별도 예약 없이 상설전 입장과 함께 무료로 관람합니다. 평일은 자율관람, 주말·공휴일은 회차 예약제.",
+        "ja": "特別展《DIMA》は別途予約不要で常設展の入場と一緒に無料観覧。平日は自由観覧、週末・祝日は回予約制。"
+      },
+      {
+        "ko": "주말 회차는 09:30·10:40·13:00·14:10·15:20·16:30 (60분)이고 회차당 현장 10명을 받습니다.",
+        "ja": "週末の回は09:30・10:40・13:00・14:10・15:20・16:30（60分）で、各回当日10人を受付。"
+      },
+      {
+        "ko": "유모차는 로비에 보관하고 전시실에는 음식물을 가져갈 수 없습니다.",
+        "ja": "ベビーカーはロビーに置き、展示室には飲食物を持ち込めません。"
+      }
+    ],
+    "nearbyFood": [
+      {
+        "name": "올림픽공원 내 카페·매점",
+        "walk": {
+          "ko": "도보 5분",
+          "ja": "徒歩5分"
+        },
+        "note": {
+          "ko": "공원 안이라 간식 위주. 식사는 몽촌토성역 주변 식당가가 낫습니다.",
+          "ja": "公園内なので軽食中心。食事はモンチョン土城駅周辺の食堂街がおすすめ。"
+        }
+      }
+    ],
+    "popularity": 68,
+    "season": {
+      "start": "2026-11-17",
+      "end": "2027-03-07",
+      "title": {
+        "ko": "DIMA: 아기 매머드 디마와 함께하는 빙하기 탐험",
+        "ja": "DIMA：赤ちゃんマンモス・ディマと氷河期探検"
+      }
+    }
+  },
+  {
+    "id": "bread-barbershop",
+    "region": "seoul-gangnam",
+    "name": {
+      "ko": "브레드 이발소: 미래놀이터 (강동아트센터)",
+      "ja": "ブレッド・バーバーショップ：未来プレイグラウンド（江東アートセンター）"
+    },
+    "addr": {
+      "ko": "서울특별시 강동구 동남로 870 강동아트센터 아트랑 1~3층",
+      "ja": "ソウル特別市 江東区 東南路 870 江東アートセンター アトラン 1〜3階"
+    },
+    "lat": 37.55116,
+    "lng": 127.15742,
+    "hours": {
+      "ko": "2027-01-08~02-28 매일 10:00~18:00 (입장 마감 17:00, 관람 120분)",
+      "ja": "2027年1月8日〜2月28日 毎日 10:00〜18:00（入場は17:00まで、観覧120分）"
+    },
+    "closed": {
+      "ko": "매주 월요일, 2월 7일(설날 당일)",
+      "ja": "毎週月曜、2月7日（旧正月当日）"
+    },
+    "closedDays": [
+      1
+    ],
+    "fee": {
+      "ko": "어린이(12세 이하) 20,000원 · 성인·청소년 15,000원 · 36개월 미만 무료 · 얼리버드(~1/31) 어린이 14,000원",
+      "ja": "子ども（12歳以下）20,000ウォン・大人・青少年15,000ウォン・36か月未満無料・アーリーバード（〜1/31）子ども14,000ウォン"
+    },
+    "cost": "high",
+    "ages": [
+      "toddler",
+      "kids"
+    ],
+    "tags": [
+      "rain",
+      "cold",
+      "dust",
+      "reserve"
+    ],
+    "baby": {
+      "ko": "36개월 미만은 무료 입장. 수유실·유모차 대여 여부는 강동아트센터 안내데스크에 확인하세요.",
+      "ja": "36か月未満は無料入場。授乳室・ベビーカー貸出の有無は江東アートセンター案内所で確認を。"
+    },
+    "parking": {
+      "ko": "관람객 5시간 이내 3,000원",
+      "ja": "観覧客は5時間以内3,000ウォン"
+    },
+    "reserve": {
+      "req": true,
+      "url": "https://www.gdfac.or.kr",
+      "note": {
+        "ko": "NOL티켓·강동문화재단 홈페이지 예매. 얼리버드는 1/31까지",
+        "ja": "NOLチケット・江東文化財団サイトで予約。アーリーバードは1/31まで"
+      }
+    },
+    "desc": {
+      "ko": "인기 애니메이션 '브레드 이발소' 세계관에 드론 레이싱·로봇 배틀 등 미래 기술을 접목한 겨울방학 체험전. 강동아트센터 아트랑 1~3층 전관에서 캐릭터 스타일링, 성우 체험, 쿠킹 클래스까지 120분 동안 놀 수 있습니다.",
+      "ja": "人気アニメ「ブレッド・バーバーショップ」の世界観にドローン・ロボット対決などの未来技術を組み合わせた冬休みの体験展。江東アートセンター アトラン1〜3階で、キャラクタースタイリング、声優体験、クッキングクラスなどを120分たっぷり楽しめます。"
+    },
+    "tip": {
+      "ko": "1월 31일까지는 얼리버드 요금(어린이 14,000원)이 적용됩니다. 관람 시간이 120분(인터미션 포함)이라 회차 시간에 맞춰 입장하세요.",
+      "ja": "1月31日まではアーリーバード料金（子ども14,000ウォン）。観覧は120分（休憩込み）なので、回の時間に合わせて入場しましょう。"
+    },
+    "caution": {
+      "ko": "매주 월요일 휴관, 2월 7일(설날 당일) 휴관. 5호선 고덕역 4번 출구에서 도보 약 7분입니다.",
+      "ja": "毎週月曜休館、2月7日（旧正月当日）休館。5号線コドク駅4番出口から徒歩約7分。"
+    },
+    "official": "https://www.gdfac.or.kr",
+    "sources": [
+      "https://www.munhwa.com/article/11637900",
+      "https://en.sedaily.com/society/2026/12/13/gangdong-arts-center-hosts-bread-barbershop-experience-for"
+    ],
+    "themes": [
+      "season",
+      "experience",
+      "activity"
+    ],
+    "tips": [
+      {
+        "ko": "얼리버드 티켓은 1/8~1/31 관람분에 적용됩니다(성인·청소년 10,500원, 어린이 14,000원).",
+        "ja": "アーリーバードチケットは1/8〜1/31観覧分に適用（大人・青少年10,500ウォン、子ども14,000ウォン）。"
+      },
+      {
+        "ko": "관람 소요 120분(인터미션 30분 포함), 입장은 17시 마감입니다.",
+        "ja": "観覧は120分（休憩30分込み）、入場は17時まで。"
+      },
+      {
+        "ko": "주차는 관람객 5시간 이내 3,000원이고 5호선 고덕역 4번 출구에서 도보 7분입니다.",
+        "ja": "駐車は観覧客5時間以内3,000ウォン、5号線コドク駅4番出口から徒歩7分。"
+      }
+    ],
+    "nearbyFood": [
+      {
+        "name": "고덕역 주변 식당가",
+        "walk": {
+          "ko": "도보 7분",
+          "ja": "徒歩7分"
+        },
+        "note": {
+          "ko": "강동아트센터 맞은편·고덕역 쪽에 아이 동반 가능한 식당이 있습니다.",
+          "ja": "江東アートセンター向かい・コドク駅側に子ども連れ可能な食堂があります。"
+        }
+      }
+    ],
+    "popularity": 70,
+    "season": {
+      "start": "2027-01-08",
+      "end": "2027-02-28",
+      "title": {
+        "ko": "브레드 이발소: 미래놀이터",
+        "ja": "ブレッド・バーバーショップ：未来プレイグラウンド"
+      }
+    }
+  },
+  {
     "id": "kc-dobong",
     "region": "seoul-dongbuk",
     "name": {
@@ -11231,6 +12044,8 @@ window.RKM_PLACES = [
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -11336,10 +12151,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "parking": {
@@ -11369,10 +12186,12 @@ window.RKM_PLACES = [
     "official": "https://science.seoul.go.kr/main",
     "sources": [
       "https://science.seoul.go.kr/main",
-      "https://science.seoul.go.kr/tmpl/static/info/park?menuId="
+      "https://science.seoul.go.kr/tmpl/static/info/park?menuId=",
+      "https://science.seoul.go.kr/special/special/read?menuId=67&progMstId=2438"
     ],
     "themes": [
-      "experience"
+      "experience",
+      "season"
     ],
     "tips": [
       {
@@ -11386,6 +12205,10 @@ window.RKM_PLACES = [
       {
         "ko": "9:30~17:30이라 오전에 가면 체험을 다 돌 수 있습니다.",
         "ja": "9:30〜17:30なので午前に行くと体験を全部回れます。"
+      },
+      {
+        "ko": "3층 X전시실 '겉은 바삭하게, 속은 과학으로'는 무료 관람(11/27~5/30). 평일 11:00·16:00, 주말 10:30·14:00·16:00 해설(체험티켓 발권).",
+        "ja": "3階X展示室「外はサクサク、中は科学」は無料（11/27〜5/30）。平日11:00・16:00、週末10:30・14:00・16:00の解説付き（体験チケット発券）。"
       }
     ],
     "nearbyFood": [
@@ -11412,6 +12235,14 @@ window.RKM_PLACES = [
         }
       }
     ],
+    "season": {
+      "start": "2026-11-27",
+      "end": "2027-05-30",
+      "title": {
+        "ko": "겉은 바삭하게, 속은 과학으로",
+        "ja": "外はサクサク、中は科学"
+      }
+    },
     "popularity": 68
   },
   {
@@ -11445,10 +12276,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden",
       "stroller"
     ],
@@ -11475,10 +12308,13 @@ window.RKM_PLACES = [
     "official": "https://museum.seoul.go.kr/sulm/",
     "sources": [
       "https://museum.seoul.go.kr/sulm/information/viewGuide/viewGuide2th.jsp",
-      "https://korean.visitseoul.net/attractions/KOP038243"
+      "https://korean.visitseoul.net/attractions/KOP038243",
+      "https://www.simplegroundnote.com/2026/12/blog-post_665.html"
     ],
     "themes": [
-      "museum"
+      "museum",
+      "experience",
+      "activity"
     ],
     "tips": [
       {
@@ -11492,6 +12328,14 @@ window.RKM_PLACES = [
       {
         "ko": "경춘선숲길·공릉동 도깨비시장이 가까워 산책과 시장 구경을 붙이기 좋습니다.",
         "ja": "京春線の森の道・コンルン洞トッケビ市場が近く散策と市場見物を足せます。"
+      },
+      {
+        "ko": "어린이체험실 《옴팡》이 2027-01-02 문을 엽니다(36개월~초등 권장, 무료, 회차 2시간·하루 3회). 예약은 12/19 9시부터 서울시 공공서비스예약, 회차당 현장 30명.",
+        "ja": "子ども体験室《オムパン》が2027年1月2日にオープン（36か月〜小学生向け、無料、各回2時間・1日3回）。予約は12月19日9時からソウル市公共サービス予約、各回当日30人。"
+      },
+      {
+        "ko": "겨울방학 가족 교육 '조각조각 가족이야기 엮기'는 1/13~22, 접수 12/17~1/7, 무료(초등 동반 가족).",
+        "ja": "冬休み家族教育「端切れで家族の物語を編む」は1/13〜22、受付12/17〜1/7、無料（小学生連れ家族）。"
       }
     ],
     "nearbyFood": [
@@ -11551,10 +12395,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -11659,6 +12505,8 @@ window.RKM_PLACES = [
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -11764,6 +12612,8 @@ window.RKM_PLACES = [
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -11869,6 +12719,8 @@ window.RKM_PLACES = [
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -11974,6 +12826,8 @@ window.RKM_PLACES = [
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -12075,10 +12929,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -12179,10 +13035,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "baby",
       "stroller"
@@ -12282,17 +13140,11 @@ window.RKM_PLACES = [
       "ja": "10:00〜17:50（各50分、1日8回）"
     },
     "closed": {
-      "ko": "2026-11-24~12-16 새단장 공사 휴관(12-17 재개관 예정). 그 외 매주 월요일, 1월 1일, 설·추석 당일",
-      "ja": "2026年11月24日〜12月16日は改装工事で休館（12月17日再開予定）。そのほか毎週月曜、1月1日、旧正月・秋夕当日"
+      "ko": "매주 월요일, 1월 1일, 설·추석 당일 (월요일이 낀 연휴는 연휴 다음 날)",
+      "ja": "毎週月曜、1月1日、旧正月・秋夕当日（月曜を含む連休は連休の翌日）"
     },
     "closedDays": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
+      1
     ],
     "fee": {
       "ko": "무료",
@@ -12301,10 +13153,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "stroller"
     ],
@@ -12325,12 +13179,12 @@ window.RKM_PLACES = [
       "ja": "戦争と平和を子どもの目線で伝える体験博物館。4〜10歳に人気で、無料なので気軽に訪れられます。"
     },
     "tip": {
-      "ko": "회차당 50분이고 야외에 작은 놀이터도 있습니다. 주말은 온라인 예약이 안전합니다.",
-      "ja": "各回50分で、屋外に小さな遊び場もあります。週末はオンライン予約が安心です。"
+      "ko": "회차당 50분이고 하루 8회(10:00~17:50) 운영합니다. 주말은 온라인 예약이 안전하고, 회차마다 현장접수 20명을 받습니다.",
+      "ja": "各回50分・1日8回（10:00〜17:50）。週末はオンライン予約が安心で、各回当日受付20人。"
     },
     "caution": {
-      "ko": "2026-11-24~12-16 새단장 공사로 휴관하며 12-17 재개관 예정입니다. 방문 전 공지를 확인하세요.",
-      "ja": "2026年11月24日〜12月16日は改装工事で休館し、12月17日に再開予定です。訪問前に告知を確認してください。"
+      "ko": "2026-12-17 재개관했습니다. 유모차는 어린이박물관 안으로 들어갈 수 없어 안내데스크 앞에 두어야 합니다. 박물관 사정에 따라 일정이 바뀔 수 있으니 방문 전 공지로 재개관 일정을 다시 확인하세요.",
+      "ja": "2026年12月17日に再開しました。ベビーカーは子ども博物館内に持ち込めず、案内カウンター前に置く必要があります。博物館の事情で日程が変わる場合があるので、訪問前に告知で再開日程を再確認してください。"
     },
     "official": "https://www.warmemo.or.kr/kids/",
     "sources": [
@@ -12342,16 +13196,24 @@ window.RKM_PLACES = [
     ],
     "tips": [
       {
-        "ko": "2026-11-24~12-16은 새단장 공사로 휴관이고 12-17 재개관 예정입니다.",
-        "ja": "2026年11月24日〜12月16日は改装工事で休館、12月17日再開予定。"
-      },
-      {
         "ko": "유모차는 반입할 수 없어 입구 보관소에 맡겨야 합니다.",
         "ja": "ベビーカーは持ち込めず入口の保管所に預けます。"
       },
       {
         "ko": "방문 2주 전부터 온라인 예약, 회차당 현장 접수 20명이 있습니다.",
         "ja": "訪問2週間前からオンライン予約、各回当日受付20名あり。"
+      },
+      {
+        "ko": "2026-11-24~12-16 새단장 공사를 마치고 12-17부터 다시 엽니다(10:00~17:50, 8회차 50분).",
+        "ja": "2026年11月24日〜12月16日の改装工事を終え、12月17日から再開（10:00〜17:50、8回各50分）。"
+      },
+      {
+        "ko": "권장 연령은 4~10세. 36개월 미만도 예약 인원에 포함하고, 어른만·아이만은 입장할 수 없습니다.",
+        "ja": "対象は4〜10歳。36か月未満も予約人数に含め、大人だけ・子どもだけでは入場できません。"
+      },
+      {
+        "ko": "본관은 내진·구조보강 공사(12/28까지)로 일부 동선이 제한될 수 있습니다.",
+        "ja": "本館は耐震・構造補強工事（12月28日まで）で一部動線が制限される場合があります。"
       }
     ],
     "nearbyFood": [
@@ -12411,10 +13273,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden",
       "stroller"
     ],
@@ -12518,10 +13382,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "parking": {
@@ -12628,10 +13494,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden",
       "baby",
       "stroller"
@@ -12705,10 +13573,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -12814,10 +13684,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden",
       "stroller"
     ],
@@ -12883,10 +13755,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden"
     ],
     "reserve": {
@@ -12986,10 +13860,12 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "themes": [
@@ -13099,10 +13975,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden",
       "stroller"
     ],
@@ -13165,13 +14043,15 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "animal"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "baby": {
@@ -13267,13 +14147,15 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "experience"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -13368,10 +14250,12 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "themes": [
@@ -13478,10 +14362,12 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "themes": [
@@ -13591,10 +14477,12 @@ window.RKM_PLACES = [
     },
     "cost": "low",
     "ages": [
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -13704,10 +14592,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "baby"
     ],
@@ -13806,10 +14696,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "hidden"
     ],
@@ -13910,10 +14802,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden"
     ],
     "reserve": {
@@ -13977,13 +14871,15 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "themes": [
       "experience"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve",
       "hidden"
     ],
@@ -14053,10 +14949,12 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "reserve"
     ],
@@ -14166,10 +15064,12 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "reserve"
     ],
     "themes": [
@@ -14281,10 +15181,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
-      "rain"
+      "rain",
+      "cold",
+      "dust"
     ],
     "baby": {
       "ko": "수유실·기저귀 교대대 확인되지 않음. 유모차 동선 좁음",
@@ -14379,10 +15281,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
-      "rain"
+      "rain",
+      "cold",
+      "dust"
     ],
     "baby": {
       "ko": "수유실·기저귀 교대대 확인되지 않음",
@@ -14478,10 +15382,12 @@ window.RKM_PLACES = [
     },
     "cost": "free",
     "ages": [
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "hidden"
     ],
@@ -14582,10 +15488,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden"
     ],
     "baby": {
@@ -14685,10 +15593,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "hidden"
     ],
@@ -14785,10 +15695,12 @@ window.RKM_PLACES = [
     "cost": "high",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller"
     ],
     "baby": {
@@ -14857,6 +15769,109 @@ window.RKM_PLACES = [
     "popularity": 74
   },
   {
+    "id": "gogung",
+    "region": "seoul-downtown",
+    "name": {
+      "ko": "국립고궁박물관 (도담터 어린이 체험)",
+      "ja": "国立古宮博物館（子ども体験空間トダムタ）"
+    },
+    "addr": {
+      "ko": "서울특별시 종로구 효자로 12 (경복궁 서편)",
+      "ja": "ソウル特別市 鍾路区 孝子路 12（景福宮 西側）"
+    },
+    "lat": 37.57656,
+    "lng": 126.97483,
+    "hours": {
+      "ko": "월~금·일 09:30~17:30 (입장 마감 17:00), 토 09:30~21:00 · 도담터 체험공간 09:30~17:00",
+      "ja": "月〜金・日 09:30〜17:30（入場は17:00まで）、土 09:30〜21:00・トダムター体験空間 09:30〜17:00"
+    },
+    "closed": {
+      "ko": "매월 마지막 월요일(공휴일이면 다음 날), 1월 1일, 설·추석 당일",
+      "ja": "毎月最後の月曜（祝日なら翌日）、1月1日、旧正月・秋夕当日"
+    },
+    "closedDays": [],
+    "fee": {
+      "ko": "무료",
+      "ja": "無料"
+    },
+    "cost": "free",
+    "ages": [
+      "toddler",
+      "kids"
+    ],
+    "tags": [
+      "rain",
+      "cold",
+      "dust",
+      "stroller",
+      "hidden"
+    ],
+    "baby": {
+      "ko": "2층 안내실에서 유모차 무료 대여, 1층에 수유실·기저귀 교환대가 있고 엘리베이터로 이동합니다.",
+      "ja": "2階案内所でベビーカーを無料貸出、1階に授乳室・おむつ替え台がありエレベーターで移動できます。"
+    },
+    "parking": {
+      "ko": "박물관 주차장 없음. 경복궁 주차장(유료) 이용 — 유모차 동반은 지상 주차장 출입을 안내받을 수 있습니다.",
+      "ja": "博物館の駐車場はなく、景福宮駐車場（有料）を利用。ベビーカー同伴は地上駐車場の案内を受けられる場合があります。"
+    },
+    "reserve": {
+      "req": false,
+      "url": "",
+      "note": {
+        "ko": "예약 없이 무료 관람. 도담터는 보호자 동반 어린이만 입장",
+        "ja": "予約不要で無料観覧。トダムターは保護者同伴の子どものみ入場"
+      }
+    },
+    "desc": {
+      "ko": "경복궁 서편에 있는 무료 왕실 박물관. 지하 1층 '고궁배움터'의 도담터 어린이 체험공간에서 궁궐 속 동물 영상 찾기, 입체퍼즐, 색칠·도장 찍기를 무료로 즐길 수 있습니다. 예약 없이 들어가고 토요일은 밤 9시까지 열어 저녁 나들이에도 좋습니다.",
+      "ja": "景福宮の西側にある無料の王室博物館。地下1階「古宮学び場」のトダムター子ども体験空間では、宮殿の動物探しの映像、立体パズル、塗り絵・スタンプを無料で楽しめます。予約不要で、土曜は21時まで開くので夜のお出かけにも。"
+    },
+    "tip": {
+      "ko": "도담터는 보호자를 동반한 어린이만 들어갈 수 있고 예약 없이 이용합니다. 토요일은 21시까지 야간 개장합니다.",
+      "ja": "トダムターは保護者同伴の子どものみ入場でき、予約不要。土曜は21時まで夜間開館します。"
+    },
+    "caution": {
+      "ko": "매월 마지막 월요일은 휴관(12/28, 1/25). 경복궁 입장료는 별도입니다.",
+      "ja": "毎月最後の月曜は休館（12/28、1/25）。景福宮の入場料は別途。"
+    },
+    "official": "https://www.gogung.go.kr/main.do",
+    "sources": [
+      "https://gogung.go.kr/gogung/main/contents.do?menuNo=800052",
+      "https://www.famtimes.co.kr/news/articleView.html?idxno=704521"
+    ],
+    "themes": [
+      "museum"
+    ],
+    "tips": [
+      {
+        "ko": "도담터 어린이 체험공간은 예약 없이 무료, 보호자 동반 어린이만 입장합니다.",
+        "ja": "トダムター子ども体験空間は予約不要・無料、保護者同伴の子どものみ入場。"
+      },
+      {
+        "ko": "토요일은 밤 9시까지(입장 20:30) 열고, 도담터는 17시에 닫습니다.",
+        "ja": "土曜は21時まで（入場20:30）開き、トダムターは17時に閉まります。"
+      },
+      {
+        "ko": "박물관 주차장이 없어 경복궁 주차장을 써야 하고, 3호선 경복궁역 5번 출구가 가깝습니다.",
+        "ja": "博物館の駐車場はなく景福宮駐車場を利用。3号線景福宮駅5番出口が近いです。"
+      }
+    ],
+    "nearbyFood": [
+      {
+        "name": "서촌 먹자골목",
+        "walk": {
+          "ko": "도보 10분",
+          "ja": "徒歩10分"
+        },
+        "note": {
+          "ko": "박물관 서쪽 서촌 골목에 식당·카페가 많습니다.",
+          "ja": "博物館西側の西村の路地に食堂・カフェが多いです。"
+        }
+      }
+    ],
+    "popularity": 64
+  },
+  {
     "id": "bukseoul",
     "region": "seoul-dongbuk",
     "name": {
@@ -14887,10 +15902,12 @@ window.RKM_PLACES = [
     "cost": "free",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "hidden",
       "stroller"
     ],
@@ -14921,10 +15938,26 @@ window.RKM_PLACES = [
     "official": "https://sema.seoul.go.kr/kr/visit/bukseoul",
     "sources": [
       "https://sema.seoul.go.kr/kr/visit/bukseoul",
-      "https://korean.visitseoul.net/exhibition/IEmbraceYou/KOPm8j6gm"
+      "https://korean.visitseoul.net/exhibition/IEmbraceYou/KOPm8j6gm",
+      "https://sema.seoul.go.kr/kr/whatson/education/detail?acadmyEeNo=1613637"
     ],
     "themes": [
-      "museum"
+      "museum",
+      "season"
+    ],
+    "season": {
+      "start": "2026-12-15",
+      "end": "2027-02-26",
+      "title": {
+        "ko": "배낭 탐험가! LITTLE BACKPACKER!",
+        "ja": "バックパック探検隊！ LITTLE BACKPACKER!"
+      }
+    },
+    "tips": [
+      {
+        "ko": "어린이 방학 프로그램 '배낭 탐험가!'는 평일(화~금) 10:30~12:30 / 13:30~16:30 현장 접수로 무료 교구 대여(만 3세~초등, 보호자 신분증 지참). 주말·공휴일 미운영.",
+        "ja": "子ども冬休みプログラム「バックパック探検隊！」は平日（火〜金）10:30〜12:30／13:30〜16:30、当日受付で無料の教材貸出（3歳〜小学生、保護者の身分証持参）。週末・祝日は休み。"
+      }
     ],
     "popularity": 38
   },
@@ -14958,17 +15991,20 @@ window.RKM_PLACES = [
     },
     "cost": "free",
     "ages": [
-      "kid",
+      "kids",
       "toddler"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "hidden"
     ],
     "themes": [
       "experience",
-      "museum"
+      "museum",
+      "season"
     ],
     "tips": [
       {
@@ -14982,6 +16018,10 @@ window.RKM_PLACES = [
       {
         "ko": "2026년 9~12월 매주 수요일은 1층만 20시까지 열어 저녁 방문도 가능합니다.",
         "ja": "2026年9〜12月の毎週水曜は1階のみ20時まで開くので夜の訪問も可能です。"
+      },
+      {
+        "ko": "4층 기획전시실 '안데르센 인사이드 아웃'은 무료(12/11~9/30). 평일은 사전예약, 주말은 4층 키오스크 현장 접수.",
+        "ja": "4階企画展示室「アンデルセン・インサイド・アウト」は無料（12/11〜9/30）。平日は事前予約、週末は4階キオスクで当日受付。"
       }
     ],
     "nearbyFood": [
@@ -15038,8 +16078,17 @@ window.RKM_PLACES = [
     },
     "official": "https://www.seoulrobotai.kr/",
     "sources": [
-      "https://momtip.co.kr/seoul-kids-indoor-places/"
+      "https://momtip.co.kr/seoul-kids-indoor-places/",
+      "https://science.seoul.go.kr/RAIM/bbsctt/view.do?bbscttSn=2611180003&key=2304100017"
     ],
+    "season": {
+      "start": "2026-12-11",
+      "end": "2027-09-30",
+      "title": {
+        "ko": "안데르센 인사이드 아웃: 로봇과 동화의 만남",
+        "ja": "アンデルセン・インサイド・アウト：ロボットと童話の出会い"
+      }
+    },
     "popularity": 62
   },
   {
@@ -15072,10 +16121,12 @@ window.RKM_PLACES = [
     "ages": [
       "infant",
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "hidden"
     ],
@@ -15184,10 +16235,12 @@ window.RKM_PLACES = [
     "cost": "low",
     "ages": [
       "toddler",
-      "kid"
+      "kids"
     ],
     "tags": [
       "rain",
+      "cold",
+      "dust",
       "stroller",
       "baby",
       "hidden"

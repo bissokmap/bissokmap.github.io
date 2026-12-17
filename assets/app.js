@@ -3,7 +3,7 @@
   "use strict";
 
   var PLACES = window.RKM_PLACES || [];
-  var DATA_DATE = "2026-11-27";
+  var DATA_DATE = "2026-12-17";
 
   /* ─────────── 문구 ─────────── */
   var T = {
@@ -23,6 +23,14 @@
       popTitle: "인기·화제성 순으로 보기",
       popOff: "인기순 끄기",
       popRank: function (n) { return "인기 " + n + "위"; },
+      topBtn: "TOP 순위",
+      topTitle: "비쏙맵 인기·관심 순위 보기",
+      topHeadEyebrow: "🏆 비쏙맵 인기·관심 순위",
+      topHeadTitle: "많이 찾는 곳 TOP",
+      topHeadNote: "인기·화제성 점수를 기준으로 매긴 순위예요. 실시간 검색량이 아니라 비쏙맵이 정리한 인기·관심 지표입니다.",
+      topBadge: function (n) { return "인기·관심 " + n + "위"; },
+      topScore: function (n) { return "관심 지수 " + n; },
+      topRankUnit: "위",
       distAway: "약 ",
       seasonLabel: "행사 기간",
       seasonOngoing: "진행 중",
@@ -56,12 +64,16 @@
         ["seoul-downtown", "종로·중구·성동·광진"], ["seoul-seobuk", "마포·용산·서대문·은평"],
         ["seoul-seonam", "영등포·양천·강서·구로·관악"], ["seoul-dongbuk", "노원·성북·도봉·강북·중랑·동대문"]
       ],
-      ages: [["all", "전체"], ["infant", "0~2세 영아"], ["toddler", "3~5세 유아"], ["kid", "6세+·초등"]],
+      ages: [["all", "전체"], ["infant", "0~2세 영아"], ["toddler", "3~5세 유아"], ["kids", "6세+·초등"]],
       themes: [["all", "전체"], ["activity", "액티비티·놀이"], ["animal", "동물·바다·식물"],
                ["experience", "체험·만들기"], ["museum", "박물관·전시"], ["library", "도서관·북카페"],
                ["season", "시즌·팝업·행사"], ["cafe", "☕ 대형카페·휴식"]],
       costs: [["all", "전체"], ["free", "무료"], ["low", "1만원 이하"], ["high", "유료 (1만원 초과)"]],
-      tags: [["rain", "우천 편리(실내)"], ["reserve", "사전예약 필수"], ["baby", "수유실·기저귀"], ["stroller", "유모차 편함"], ["hidden", "숨은 명소"]],
+      tags: [["rain", "비·눈 실내"], ["cold", "한파 완전실내"], ["dust", "미세먼지 청정"], ["stroller", "유모차·수유 편함"], ["reserve", "사전예약 필수"], ["baby", "수유실·기저귀"], ["hidden", "숨은 명소"]],
+      quickAgeLabel: "연령 빠른 필터",
+      quickTagLabel: "상황 빠른 필터",
+      quickAges: [["all", "전체"], ["infant", "영아 0~2"], ["toddler", "유아 3~5"], ["kids", "초등 6+"]],
+      quickTags: [["rain", "🌧 비·눈"], ["cold", "❄ 한파 완전실내"], ["dust", "🌫 미세먼지 청정"], ["stroller", "🍼 유모차·수유 편함"]],
       hours: "운영시간", closed: "휴관일", fee: "입장료", reserve: "예약", parking: "주차",
       baby: "영아·유모차", tip: "한 줄 팁", caution: "주의",
       closedToday: "오늘 휴관",
@@ -101,6 +113,14 @@
       popTitle: "人気・話題性の高い順に並べる",
       popOff: "人気順をオフ",
       popRank: function (n) { return "人気" + n + "位"; },
+      topBtn: "TOPランキング",
+      topTitle: "ビッソクマップ人気・関心ランキングを見る",
+      topHeadEyebrow: "🏆 ビッソクマップ 人気・関心ランキング",
+      topHeadTitle: "よく探されるスポット TOP",
+      topHeadNote: "人気・話題性スコアをもとにした順位です。リアルタイム検索数ではなく、ビッソクマップがまとめた人気・関心の指標です。",
+      topBadge: function (n) { return "人気・関心 " + n + "位"; },
+      topScore: function (n) { return "関心スコア " + n; },
+      topRankUnit: "位",
       distAway: "約",
       seasonLabel: "開催期間",
       seasonOngoing: "開催中",
@@ -137,12 +157,16 @@
         ["seoul-downtown", "鍾路・中区・城東・広津"], ["seoul-seobuk", "麻浦・龍山・西大門・恩平"],
         ["seoul-seonam", "永登浦・陽川・江西・九老・冠岳"], ["seoul-dongbuk", "蘆原・城北・道峰・江北・中浪・東大門"]
       ],
-      ages: [["all", "すべて"], ["infant", "0〜2歳"], ["toddler", "3〜5歳"], ["kid", "6歳以上（小学生）"]],
+      ages: [["all", "すべて"], ["infant", "0〜2歳"], ["toddler", "3〜5歳"], ["kids", "6歳以上（小学生）"]],
       themes: [["all", "すべて"], ["activity", "アクティビティ・遊び"], ["animal", "動物・海・植物"],
                ["experience", "体験・工作"], ["museum", "博物館・展示"], ["library", "図書館・ブックカフェ"],
                ["season", "シーズン・ポップアップ・イベント"], ["cafe", "☕ 大型カフェ・休憩"]],
       costs: [["all", "すべて"], ["free", "無料"], ["low", "1万ウォン以下"], ["high", "有料（1万ウォン超）"]],
-      tags: [["rain", "雨の日OK（屋内）"], ["reserve", "事前予約必須"], ["baby", "授乳室・おむつ"], ["stroller", "ベビーカー快適"], ["hidden", "穴場"]],
+      tags: [["rain", "雨・雪でも屋内"], ["cold", "寒波OK 完全屋内"], ["dust", "微細粉塵クリーン"], ["stroller", "ベビーカー・授乳快適"], ["reserve", "事前予約必須"], ["baby", "授乳室・おむつ"], ["hidden", "穴場"]],
+      quickAgeLabel: "年齢クイック絞り込み",
+      quickTagLabel: "状況クイック絞り込み",
+      quickAges: [["all", "すべて"], ["infant", "0〜2歳"], ["toddler", "3〜5歳"], ["kids", "小学生"]],
+      quickTags: [["rain", "🌧 雨・雪でも"], ["cold", "❄ 寒波OK 完全屋内"], ["dust", "🌫 微細粉塵クリーン"], ["stroller", "🍼 ベビーカー・授乳快適"]],
       hours: "営業時間", closed: "休館日", fee: "料金", reserve: "予約", parking: "駐車場",
       baby: "乳幼児・ベビーカー", tip: "ひとこと", caution: "注意",
       closedToday: "本日休館",
@@ -329,12 +353,24 @@
   }
 
   function useLocation() {
+    if (state.view === "top") setView("list");
     state.sortPop = false;
     renderSortUI();
     nearPanelOpen = true;
     var note = $("nearNote");
     if (note) note.textContent = t().nearLoading;
     renderNearUI();
+    /* 토스 미니앱(WebView)에서는 SDK 위치 API를 먼저 쓴다 (bridged by toss-bridge.js) */
+    if (window.__BISSOK_TOSS && typeof window.__BISSOK_TOSS.getLocation === "function") {
+      window.__BISSOK_TOSS.getLocation().then(function (loc) {
+        if (!loc) { nearFail(); return; }
+        nearPanelOpen = false;
+        state.sortNear = true;
+        state.sortPop = false;
+        setOrigin("here", loc.lat, loc.lng);
+      }, function () { nearFail(); });
+      return;
+    }
     if (!navigator.geolocation) { nearFail(); return; }
     navigator.geolocation.getCurrentPosition(function (pos) {
       nearPanelOpen = false;
@@ -345,6 +381,7 @@
   }
 
   function toggleNear() {
+    if (state.view === "top") setView("list");
     if (state.sortNear && state.origin) {
       state.sortNear = false;
       nearPanelOpen = false;
@@ -394,6 +431,7 @@
   }
 
   function togglePop() {
+    if (state.view === "top") setView("list");
     if (state.sortPop) {
       state.sortPop = false;
       renderSortUI();
@@ -541,8 +579,11 @@
     return id && validId(id) ? id : null;
   }
 
-  /* 클립보드 복사(보안 컨텍스트가 아니면 textarea 폴백) */
+  /* 클립보드 복사(보안 컨텍스트가 아니면 textarea 폴백) — 토스 미니앱은 SDK Clipboard 사용 */
   function copyText(text) {
+    if (window.__BISSOK_TOSS && typeof window.__BISSOK_TOSS.copyText === "function") {
+      return window.__BISSOK_TOSS.copyText(text);
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text);
     }
@@ -597,7 +638,9 @@
 
   function visiblePlaces() {
     var list = PLACES.filter(matches);
-    if (state.sortPop) {
+    if (state.view === "top") {
+      list = list.slice().sort(popCompare);
+    } else if (state.sortPop) {
       list = list.slice().sort(popCompare);
     } else if (state.sortNear && state.origin) {
       list = list.slice().sort(function (a, b) {
@@ -683,18 +726,56 @@
       if (state.tags.indexOf(b.getAttribute("data-value")) !== -1) b.classList.add("is-active");
     });
 
+    renderQuickChips();
+
     var badge = $("filterBadge");
     var n = activeFilterCount();
     badge.hidden = n === 0;
     badge.textContent = n;
   }
 
+  /* 한 번의 탭으로 거는 빠른 필터 — 연령 3개 + 상황 4개 */
+  function renderQuickChips() {
+    var qa = $("quickAgeChips");
+    var qt = $("quickTagChips");
+    if (!qa || !qt) return;
+    qa.setAttribute("aria-label", t().quickAgeLabel);
+    qt.setAttribute("aria-label", t().quickTagLabel);
+
+    chipRow(qa, t().quickAges, state.age, function (id) {
+      state.age = (id !== "all" && id === state.age) ? "all" : id;
+      renderChips(); render(true);
+    });
+    chipRow(qt, t().quickTags, null, function (id) {
+      var i = state.tags.indexOf(id);
+      if (i === -1) state.tags.push(id); else state.tags.splice(i, 1);
+      renderChips(); render(true);
+    });
+    Array.prototype.forEach.call(qt.children, function (b) {
+      if (state.tags.indexOf(b.getAttribute("data-value")) !== -1) b.classList.add("is-active");
+    });
+  }
+
   /* ─────────── 카드 ─────────── */
+  function topHeaderHtml() {
+    return '<div class="tophead">' +
+      '<p class="tophead__eyebrow">' + esc(t().topHeadEyebrow) + '</p>' +
+      '<h2 class="tophead__title">' + esc(t().topHeadTitle) + '</h2>' +
+      '<p class="tophead__note">' + esc(t().topHeadNote) + '</p>' +
+      '</div>';
+  }
+
   function renderCards(list) {
     var box = $("results");
     box.innerHTML = "";
+    var isTop = state.view === "top";
 
-    if (!list.length) {
+    if (!list.length) {     
+      if (isTop) {
+        var th0 = document.createElement("div");
+        th0.innerHTML = topHeaderHtml();
+        box.appendChild(th0.firstChild);
+      }
       var e = document.createElement("div");
       e.className = "empty";
       if (state.favOnly && !state.favs.length) {
@@ -708,12 +789,17 @@
       return;
     }
 
+    if (isTop) {
+      box.innerHTML = topHeaderHtml();
+    }
+
     var frag = document.createDocumentFragment();
     list.forEach(function (p, i) {
       var closed = isClosedToday(p);
       var fav = isFav(p.id);
+      var rank = isTop ? popRank(p.id) : 0;
       var card = document.createElement("article");
-      card.className = "card" + (closed ? " is-closed-today" : "") +
+      card.className = "card" + (isTop ? " card--rank" : "") + (closed ? " is-closed-today" : "") +
         (state.selected === p.id ? " is-active" : "");
       card.setAttribute("data-id", p.id);
       card.setAttribute("role", "button");
@@ -729,19 +815,31 @@
           : (ss === "upcoming"
               ? md(p.season.start) + (state.lang === "ja" ? " 開催" : " 개최")
               : seasonShort(p) + (state.lang === "ja" ? "まで" : "까지"));
-        tags.push('<span class="tag tag--season' + (ss === "ended" ? " is-ended" : "") + '">🎄 ' + esc(sl) + "</span>");
+        var stTitle = p.season.title ? pick(p.season.title) : "";
+        tags.push('<span class="tag tag--season' + (ss === "ended" ? " is-ended" : "") + '"' +
+          (stTitle ? ' title="' + esc(stTitle) + '"' : "") + ">🎄 " + esc(sl) + "</span>");
       }
       tags.push('<span class="tag tag--' + p.cost + '">' + esc(costLabel(p.cost)) + "</span>");
       tags.push('<span class="tag tag--theme">' + esc(themeText(p)) + "</span>");
-      var dist = state.sortPop ? null : distanceKm(p);
-      var distHtml = dist == null ? "" : '<span class="card__dist">📍 ' + esc(distText(dist)) + "</span>";
-      if (state.sortPop) distHtml += '<span class="card__dist card__pop">🔥 ' + esc(t().popRank(i + 1)) + "</span>";
+      var distHtml = "";
+      if (isTop) {
+        distHtml = '<span class="card__dist card__pop">🔥 ' + esc(t().topBadge(rank)) + " · " + esc(t().topScore(p.popularity || 0)) + "</span>";
+      } else {
+        var dist = state.sortPop ? null : distanceKm(p);
+        if (dist != null) distHtml = '<span class="card__dist">📍 ' + esc(distText(dist)) + "</span>";
+        if (state.sortPop) distHtml += '<span class="card__dist card__pop">🔥 ' + esc(t().popRank(i + 1)) + "</span>";
+      }
       (p.tags || []).slice(0, 2).forEach(function (tg) {
         tags.push('<span class="tag">' + esc(tagLabel(tg)) + "</span>");
       });
 
+      var numHtml = isTop
+        ? '<span class="rankbadge rankbadge--' + (rank <= 3 ? rank : "n") + '" aria-label="' + esc(t().topBadge(rank)) + '">' +
+            '<span class="rankbadge__n">' + rank + '</span><span class="rankbadge__u">' + esc(t().topRankUnit) + "</span></span>"
+        : '<span class="card__num" data-cost="' + esc(p.cost) + '">' + (i + 1) + "</span>";
+
       card.innerHTML =
-        '<span class="card__num" data-cost="' + esc(p.cost) + '">' + (i + 1) + "</span>" +
+        numHtml +
         '<div class="card__main">' +
           '<h3 class="card__title">' + esc(pick(p.name)) + "</h3>" +
           '<p class="card__meta">' + esc(regionLabel(p.region)) + distHtml + "</p>" +
@@ -1260,8 +1358,8 @@
   function syncTexts() {
     document.documentElement.lang = state.lang;
     document.title = (state.lang === "ja"
-      ? "ビッソクマップ（BissokMap）｜雨の日・室内キッズマップ 仁川・富川・金浦・ソウル"
-      : "비쏙맵 · BissokMap — 인천·부천·김포·서울 실내 아이 나들이");
+      ? "ビッソクマップ（BissokMap）｜雨の日・室内キッズマップ 仁川・ソウル・京畿"
+      : "비쏙맵 · BissokMap — 인천·서울·경기 실내 아이 나들이");
     $("appTitle").textContent = t().appTitle;
     $("appSub").textContent = t().appSub;
     $("searchInput").placeholder = t().searchPh;
@@ -1276,6 +1374,11 @@
     $("lblToday").textContent = t().today;
     $("tabList").textContent = t().list;
     $("tabMap").textContent = t().map;
+    $("tabTop").textContent = t().topBtn;
+    $("topBtnLabel").textContent = t().topBtn;
+    $("topBtn").setAttribute("title", t().topTitle);
+    $("topBtn").setAttribute("aria-label", t().topTitle);
+    $("tabTop").setAttribute("aria-label", t().topTitle);
     renderNearUI();
     renderSortUI();
     $("updatedNote").textContent = t().updatedNote;
@@ -1313,7 +1416,8 @@
     if (!p.season) return "";
     var ss = seasonState(p);
     var label = ss === "ended" ? t().seasonEnded : (ss === "upcoming" ? t().seasonUpcoming : t().seasonOngoing);
-    return p.season.start + " ~ " + p.season.end + " (" + label + ")";
+    var title = p.season.title ? pick(p.season.title) + " · " : "";
+    return title + p.season.start + " ~ " + p.season.end + " (" + label + ")";
   }
 
   function tipsHtml(p) {
@@ -1465,9 +1569,7 @@
           copyBtn.textContent = t().copied;
           setTimeout(function () { copyBtn.textContent = t().copy; }, 1600);
         };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, done);
-        } else { done(); }
+        copyText(text).then(done, function () { done(); });
       });
     }
 
@@ -1524,16 +1626,28 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  /* ─────────── 보기 전환 ─────────── */
+  /* ─────────── 보기 전환 (목록 / 지도 / TOP 순위) ─────────── */
   function setView(v) {
+    var prev = state.view;
     state.view = v;
-    document.body.classList.toggle("view-map", v === "map");
-    document.body.classList.toggle("view-list", v !== "map");
-    $("tabList").classList.toggle("is-active", v !== "map");
-    $("tabMap").classList.toggle("is-active", v === "map");
-    $("tabList").setAttribute("aria-selected", v !== "map" ? "true" : "false");
-    $("tabMap").setAttribute("aria-selected", v === "map" ? "true" : "false");
-    if (v === "map") {
+    var isMap = v === "map";
+    var isTop = v === "top";
+    document.body.classList.toggle("view-map", isMap);
+    document.body.classList.toggle("view-list", v === "list");
+    document.body.classList.toggle("view-top", isTop);
+    $("tabList").classList.toggle("is-active", v === "list");
+    $("tabMap").classList.toggle("is-active", isMap);
+    $("tabTop").classList.toggle("is-active", isTop);
+    $("tabList").setAttribute("aria-selected", v === "list" ? "true" : "false");
+    $("tabMap").setAttribute("aria-selected", isMap ? "true" : "false");
+    $("tabTop").setAttribute("aria-selected", isTop ? "true" : "false");
+    var tb = $("topBtn");
+    if (tb) {
+      tb.classList.toggle("is-active", isTop);
+      tb.setAttribute("aria-pressed", isTop ? "true" : "false");
+    }
+    if ((prev === "top") !== isTop) render(true);
+    if (isMap) {
       setTimeout(function () {
         if (!mapReady) initMap();
         else if (mapKind === "kakao" && kMap) kMap.relayout();
@@ -1630,10 +1744,21 @@
 
     $("tabList").addEventListener("click", function () { setView("list"); });
     $("tabMap").addEventListener("click", function () { setView("map"); });
+    $("tabTop").addEventListener("click", function () { setView("top"); });
+    $("topBtn").addEventListener("click", function () { setView(state.view === "top" ? "list" : "top"); });
 
     $("modalClose").addEventListener("click", closeModal);
     $("modal").addEventListener("click", function (ev) {
       if (ev.target.getAttribute("data-close")) closeModal();
+    });
+
+    /* 토스 미니앱: 외부 지도·공식·예약 링크는 SDK openURL 로 연다. (웹에서는 그냥 새 탭) */
+    document.addEventListener("click", function (ev) {
+      if (!(window.__BISSOK_TOSS && typeof window.__BISSOK_TOSS.openURL === "function")) return;
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href^='http']") : null;
+      if (!a) return;
+      ev.preventDefault();
+      try { window.__BISSOK_TOSS.openURL(a.href); } catch (e) { window.open(a.href, "_blank", "noopener"); }
     });
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape" && !$("modal").hidden) closeModal();
