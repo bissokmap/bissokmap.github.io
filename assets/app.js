@@ -905,6 +905,9 @@
 
   /* Leaflet 폴백 상태 */
   var lMap = null, lLayer = null, lMarkers = {}, lShown = 0, tileSwitched = false;
+  var L_CLUSTER_MAXZOOM = 18;      // 클러스터를 눌렀을 때 당길 수 있는 최대 배율 (기존 16 → 18)
+  var L_SAME_POINT_PX = 8;         // 이보다 가까우면 사실상 같은 자리 → 확대 대신 고르기 팝업
+  var L_NO_CLUSTER_ZOOM = 17;      // 이 배율 이상에서는 아예 묶지 않는다
 
   var OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
@@ -916,6 +919,68 @@
   function byId(id) {
     for (var i = 0; i < PLACES.length; i++) if (PLACES[i].id === id) return PLACES[i];
     return null;
+  }
+
+  /* ─────────── 같은 자리(같은 건물·같은 좌표) 장소의 표시용 미세 오프셋 ───────────
+     현대백화점·롯데월드몰·DDP·코엑스처럼 한 건물에 여러 곳이 있으면 좌표가 똑같아서
+     핀이 완전히 겹쳤다. 그러면 클러스터(2)를 눌러도 확대할 여지가 없어 풀리지 않는다.
+     places.json 원본 좌표는 그대로 두고(길찾기·지도 링크는 정확한 주소로) 화면에 찍는
+     핀만 28m 남짓 원형으로 조금씩 흩어 놓는다. 계산은 한 번만 하고 결과를 재사용한다. */
+  var COLOCATE_M = 15;              // 이 거리(미터) 안이면 같은 자리로 본다
+  var OFFSET_DEG = 0.00025;         // 위도 기준 약 28m
+  var displayLLMap = null;          // id → { lat, lng } (표시 전용)
+
+  function metersBetween(a, b) {
+    var R = 6371000;
+    var la1 = a.lat * Math.PI / 180, la2 = b.lat * Math.PI / 180;
+    var dLat = la2 - la1;
+    var dLng = (b.lng - a.lng) * Math.PI / 180;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(la1) * Math.cos(la2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+
+  function displayCoords() {
+    if (displayLLMap) return displayLLMap;
+    var n = PLACES.length, parent = [], i, j;
+    for (i = 0; i < n; i++) parent[i] = i;
+    function find(x) { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
+    function union(a, b) { a = find(a); b = find(b); if (a !== b) parent[b] = a; }
+    for (i = 0; i < n; i++) {
+      for (j = i + 1; j < n; j++) {
+        if (Math.abs(PLACES[i].lat - PLACES[j].lat) > 0.002 ||
+            Math.abs(PLACES[i].lng - PLACES[j].lng) > 0.003) continue;   // 빠른 거르기
+        if (metersBetween(PLACES[i], PLACES[j]) <= COLOCATE_M) union(i, j);
+      }
+    }
+    var groups = {};
+    for (i = 0; i < n; i++) {
+      var r = find(i);
+      if (!groups[r]) groups[r] = [];
+      groups[r].push(i);
+    }
+    displayLLMap = {};
+    Object.keys(groups).forEach(function (k) {
+      var idx = groups[k];
+      idx.forEach(function (ix, m) {
+        var p = PLACES[ix];
+        if (idx.length < 2) { displayLLMap[p.id] = { lat: p.lat, lng: p.lng }; return; }
+        /* 결정적(deterministic) 방사형 배치 — 같은 데이터면 언제나 같은 자리 */
+        var ang = (2 * Math.PI * m) / idx.length - Math.PI / 2;
+        var cosLat = Math.cos(p.lat * Math.PI / 180) || 1;
+        displayLLMap[p.id] = {
+          lat: p.lat + OFFSET_DEG * Math.sin(ang),
+          lng: p.lng + (OFFSET_DEG * Math.cos(ang)) / cosLat
+        };
+      });
+    });
+    return displayLLMap;
+  }
+
+  /* 화면에 그릴 좌표 (원본 p.lat / p.lng 는 건드리지 않는다) */
+  function dLL(p) {
+    var m = displayCoords();
+    return m[p.id] || { lat: p.lat, lng: p.lng };
   }
 
   /* ============ 1) 카카오맵 ============ */
@@ -996,8 +1061,9 @@
 
     var arr = [];
     list.forEach(function (p, i) {
+      var dp = dLL(p);
       var m = new kakao.maps.Marker({
-        position: new kakao.maps.LatLng(p.lat, p.lng),
+        position: new kakao.maps.LatLng(dp.lat, dp.lng),
         image: kPinImage(p, i + 1, state.selected === p.id, isClosedToday(p)),
         title: pick(p.name),
         clickable: true,
@@ -1153,12 +1219,8 @@
         keyboard: true
       });
       m.on("click", function () {
-        if (isCluster) {
-          var b = L.latLngBounds(item.members.map(function (mm) { return [mm.p.lat, mm.p.lng]; }));
-          lMap.fitBounds(b, { padding: [70, 70], maxZoom: 16 });
-        } else {
-          openModal(p.id, false);
-        }
+        if (isCluster) lClusterClick(item);
+        else openModal(p.id, false);
       });
       m.addTo(lLayer);
       if (!isCluster) lMarkers[p.id] = m;
@@ -1270,6 +1332,26 @@
         return mapKind === "kakao" ? Object.keys(kMarkers).length : lShown;
       },
       clusterCount: countClusters,
+      displayLL: function (id) {
+        var p = byId(id);
+        return p ? dLL(p) : null;
+      },
+      /* 검증용: 같은 자리 고르기 팡업을 직접 띄운다 (Leaflet 폴백에서만) */
+      openPicker: function (ids) {
+        if (mapKind !== "leaflet" || !lMap) return false;
+        var members = [];
+        (ids || []).forEach(function (id) {
+          var p = byId(id);
+          if (!p) return;
+          var d = dLL(p);
+          members.push({ p: p, i: lastList.indexOf(p), pt: lMap.project([d.lat, d.lng], lMap.getZoom()) });
+        });
+        if (members.length < 2) return false;
+        var sum = L.point(0, 0);
+        members.forEach(function (mm) { sum = sum.add(mm.pt); });
+        lClusterPick({ members: members, ll: lMap.unproject(sum.multiplyBy(1 / members.length), lMap.getZoom()) });
+        return true;
+      },
       pinUri: function (id) {
         var p = byId(id);
         if (!p || mapKind !== "kakao" || !kPinNo[id]) return "";
@@ -1291,7 +1373,8 @@
     if (!mapReady) return;
     if (mapKind === "kakao" && kMap) {
       if (kMap.getLevel() >= KAKAO_CLUSTER_MINLEVEL) kMap.setLevel(5, { animate: true });
-      kMap.panTo(new kakao.maps.LatLng(p.lat, p.lng));
+      var dp = dLL(p);
+      kMap.panTo(new kakao.maps.LatLng(dp.lat, dp.lng));
       return;
     }
     if (mapKind === "leaflet" && lMap) {
@@ -1314,8 +1397,18 @@
     var R = 32;
     var groups = [];
 
+    /* 충분히 당겨 놓았으면 묶지 않고 하나씩 보여 준다 (겹치던 핀이 마지막까지 풀리지 않던 문제) */
+    if (zoom >= L_NO_CLUSTER_ZOOM) {
+      return items.map(function (item) {
+        var d = dLL(item.p);
+        return { kind: "single", p: item.p, i: item.i, ll: [d.lat, d.lng],
+                 members: [{ p: item.p, i: item.i }] };
+      });
+    }
+
     items.forEach(function (item) {
-      var pt = lMap.project([item.p.lat, item.p.lng], zoom);
+      var d = dLL(item.p);
+      var pt = lMap.project([d.lat, d.lng], zoom);
       var g = null;
       for (var k = 0; k < groups.length; k++) {
         if (groups[k].center.distanceTo(pt) < R) { g = groups[k]; break; }
@@ -1353,13 +1446,83 @@
       var n = g.members.length;
       if (n === 1) {
         var m = g.members[0];
-        out.push({ kind: "single", p: m.p, i: m.i, ll: [m.p.lat, m.p.lng], members: g.members });
+        var d1 = dLL(m.p);
+        out.push({ kind: "single", p: m.p, i: m.i, ll: [d1.lat, d1.lng], members: g.members });
       } else {
         out.push({ kind: "cluster", p: g.members[0].p, i: g.members[0].i,
                    ll: lMap.unproject(g.center, zoom), members: g.members });
       }
     });
     return out;
+  }
+
+  /* 클러스터 전체가 target 배율에서 몇 px 크기인지 (모두 같은 자리면 0) */
+  function clusterSpanPx(b, target) {
+    var sw = lMap.project(b.getSouthWest(), target);
+    var ne = lMap.project(b.getNorthEast(), target);
+    return Math.max(Math.abs(ne.x - sw.x), Math.abs(ne.y - sw.y));
+  }
+
+  /* 클러스터를 눌렀을 때: 확대할 수 있으면 확대, 더 당길 수 없거나 모두 같은 자리면 고르기 팝업 */
+  function lClusterClick(item) {
+    if (!lMap) return;
+    var b = L.latLngBounds(item.members.map(function (mm) {
+      var d = dLL(mm.p);
+      return [d.lat, d.lng];
+    }));
+    var before = lMap.getZoom();
+    var target = Math.min(lMap.getBoundsZoom(b, false, L.point(70, 70)), L_CLUSTER_MAXZOOM);
+    var span = clusterSpanPx(b, target);
+    if (target > before && span >= L_SAME_POINT_PX) {
+      lMap.fitBounds(b, { padding: [70, 70], maxZoom: L_CLUSTER_MAXZOOM });
+      /* 혹시 확대가 실제로 일어나지 않았다면(한계 배율·제로 영역) 그 자리에서 골라 준다 */
+      setTimeout(function () {
+        if (lMap && lMap.getZoom() <= before) lClusterPick(item);
+      }, 420);
+      return;
+    }
+    /* 더 당길 수 없거나(이미 최대 배율) 핀이 그래도 붙어 있으면 → 목록을 바로 띄운다 */
+    lClusterPick(item);
+  }
+
+  /* 같은 자리 클러스터용 가벼운 고르기 팡업 (장소 이름을 누르면 상세 모달) */
+  function lClusterPick(item) {
+    if (!lMap) return;
+    var ja = state.lang === "ja";
+    var html =
+      '<div class="pickbox" role="group" aria-label="' + esc(ja ? "同じ場所の施設" : "같은 자리 장소") + '">' +
+        '<div class="pickbox__h">' + esc(ja
+          ? item.members.length + "か所 — 選んでください"
+          : "이 자리에 " + item.members.length + "곳 · 골라 주세요") + "</div>" +
+        item.members.map(function (mm) {
+          var sub = mm.p.season
+            ? (mm.p.season.start + " ~ " + mm.p.season.end)
+            : pick(mm.p.addr);
+          return '<button type="button" class="pickbox__b" data-pick="' + esc(mm.p.id) + '">' +
+            '<span class="pickbox__no">' + (mm.i + 1) + "</span>" +
+            '<span class="pickbox__t"><span class="pickbox__n">' + esc(pick(mm.p.name)) + "</span>" +
+              '<span class="pickbox__m">' + esc(sub) + "</span></span>" +
+            "</button>";
+        }).join("") +
+      "</div>";
+    var pop = L.popup({
+      className: "map-pick",
+      closeButton: true,
+      autoPan: true,
+      maxWidth: 280,
+      minWidth: 210,
+      offset: [0, -4]
+    }).setLatLng(item.ll).setContent(html).openOn(lMap);
+    var el = pop.getElement();
+    if (!el) return;
+    Array.prototype.forEach.call(el.querySelectorAll("[data-pick]"), function (btn) {
+      btn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        lMap.closePopup(pop);
+        openModal(btn.getAttribute("data-pick"), false);
+      });
+    });
   }
 
   /* ─────────── 렌더 ─────────── */

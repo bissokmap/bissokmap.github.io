@@ -778,6 +778,62 @@ body.engine-kakao #map img[src^="http"] { filter: none; }
 
 .pin.is-closed { opacity: .55; border-style: dashed; }
 
+/* 같은 자리 클러스터 — 지도 위에서 바로 고르는 가벼운 팝업 */
+.map-pick .leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 10px 24px rgba(58, 40, 28, .26);
+  padding: 0;
+}
+.map-pick .leaflet-popup-content { margin: 11px 12px 12px; width: 236px !important; }
+.map-pick .leaflet-popup-tip { background: var(--card); }
+.pickbox__h {
+  margin: 0 0 7px;
+  padding-right: 16px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: -.01em;
+}
+.pickbox__b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0 0 5px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .12s, border-color .12s;
+}
+.pickbox__b:last-child { margin-bottom: 0; }
+.pickbox__b:hover, .pickbox__b:focus-visible {
+  background: #fff;
+  border-color: var(--accent);
+  outline: none;
+}
+.pickbox__no {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--brand);
+  background: #fff;
+  border: 2px solid var(--brand);
+}
+.pickbox__t { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.pickbox__n { font-size: 12.5px; font-weight: 800; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+.pickbox__m { font-size: 10.5px; color: var(--muted); line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+
 .map-legend {
   position: absolute;
   left: 10px;
