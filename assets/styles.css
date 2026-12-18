@@ -720,11 +720,11 @@ button, input { font-family: inherit; }
 
 .leaflet-container { font-family: var(--sans); background: #eae2d5; }
 
-/* 지도 타일을 살짝 따뜻하게 (웜 그레이지 톤) */
-.leaflet-tile { filter: grayscale(1) sepia(.14) brightness(1.08) contrast(.88); }
+/* 지도 타일은 원래 색 그대로 선명하게 (2026-12-18 흑백·세피아 필터 제거) */
+.leaflet-tile { filter: none; }
 
-/* 카카오맵 타일도 같은 톤으로 (핀은 data: 이미지라 걸리지 않는다) */
-body.engine-kakao #map img[src^="http"] { filter: grayscale(.32) sepia(.14) brightness(1.04) contrast(.96); }
+/* 카카오맵 타일도 풀컬러 그대로 (핀은 data: 이미지라 걸리지 않는다) */
+body.engine-kakao #map img[src^="http"] { filter: none; }
 
 .pin {
   position: relative;
