@@ -1318,6 +1318,33 @@ body.view-map .mapwrap { display: block; }
   font-weight: 600;
 }
 
+/* 12단계: 카드 상단 행사 기간 배지 (무료·가격 뱃지와 분리해 한눈에) */
+.card__season {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 5px;
+  line-height: 1.2;
+}
+.card__season .tag--season {
+  font-size: 11px;
+  padding: 3px 8px;
+}
+.tag--season.is-upcoming {
+  background: #eef4fb;
+  border-color: #c9d9ee;
+  color: #2f5680;
+}
+.card__season-state {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #7d5a1f;
+  letter-spacing: -.01em;
+}
+.card__season-state--upcoming { color: #2f5680; }
+.card__season-state--ended { color: #9a8873; font-weight: 600; }
+
 .tips, .foods {
   margin: 0 0 16px;
   padding: 12px 13px 11px;
@@ -1594,6 +1621,21 @@ body.view-top .panel { display: flex; }
 }
 @media (max-width: 879px) {
   .quickfilters .chips { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; }
+  /* 12단계: '🎉 팝업·행사' 원터치 칩 — 첫 줄에 연령 칩과 나란히 */
+  .quickfilters #quickSeasonChips { flex: 0 0 auto; }
+  .quickfilters #quickAgeChips { flex: 1 1 auto; }
+}
+
+#quickSeasonChips .chip {
+  background: #fbf0d6;
+  border-color: #e3c98e;
+  color: #7d5a1f;
+  font-weight: 800;
+}
+#quickSeasonChips .chip.is-active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
 }
 
 /* 데스크톱: TOP 순위 칩을 더해도 패널 행이 한 줄에 들어가게 간격·글자를 살짝 줄인다 */

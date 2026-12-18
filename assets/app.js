@@ -3,7 +3,7 @@
   "use strict";
 
   var PLACES = window.RKM_PLACES || [];
-  var DATA_DATE = "2026-12-17";
+  var DATA_DATE = "2026-12-18";
 
   /* ─────────── 문구 ─────────── */
   var T = {
@@ -74,6 +74,8 @@
       tags: [["rain", "비·눈 실내"], ["cold", "한파 완전실내"], ["dust", "미세먼지 청정"], ["stroller", "유모차·수유 편함"], ["reserve", "사전예약 필수"], ["baby", "수유실·기저귀"], ["hidden", "숨은 명소"]],
       quickAgeLabel: "연령 빠른 필터",
       quickTagLabel: "상황 빠른 필터",
+      quickSeasonLabel: "행사 빠른 필터",
+      quickSeason: [["season", "🎉 팝업·행사"]],
       quickAges: [["all", "전체"], ["infant", "영아 0~2"], ["toddler", "유아 3~5"], ["kids", "초등 6+"]],
       quickTags: [["rain", "🌧 비·눈"], ["cold", "❄ 한파 완전실내"], ["dust", "🌫 미세먼지 청정"], ["stroller", "🍼 유모차·수유 편함"]],
       hours: "운영시간", closed: "휴관일", fee: "입장료", reserve: "예약", parking: "주차",
@@ -169,6 +171,8 @@
       tags: [["rain", "雨・雪でも屋内"], ["cold", "寒波OK 完全屋内"], ["dust", "微細粉塵クリーン"], ["stroller", "ベビーカー・授乳快適"], ["reserve", "事前予約必須"], ["baby", "授乳室・おむつ"], ["hidden", "穴場"]],
       quickAgeLabel: "年齢クイック絞り込み",
       quickTagLabel: "状況クイック絞り込み",
+      quickSeasonLabel: "イベントクイック絞り込み",
+      quickSeason: [["season", "🎉 ポップアップ"]],
       quickAges: [["all", "すべて"], ["infant", "0〜2歳"], ["toddler", "3〜5歳"], ["kids", "小学生"]],
       quickTags: [["rain", "🌧 雨・雪でも"], ["cold", "❄ 寒波OK 完全屋内"], ["dust", "🌫 微細粉塵クリーン"], ["stroller", "🍼 ベビーカー・授乳快適"]],
       hours: "営業時間", closed: "休館日", fee: "料金", reserve: "予約", parking: "駐車場",
@@ -738,11 +742,19 @@
     badge.textContent = n;
   }
 
-  /* 한 번의 탭으로 거는 빠른 필터 — 연령 3개 + 상황 4개 */
+  /* 한 번의 탭으로 거는 빠른 필터 — 팝업·행사 1개 + 연령 3개 + 상황 4개 */
   function renderQuickChips() {
+    var qs = $("quickSeasonChips");
     var qa = $("quickAgeChips");
     var qt = $("quickTagChips");
     if (!qa || !qt) return;
+    if (qs) {
+      qs.setAttribute("aria-label", t().quickSeasonLabel);
+      chipRow(qs, t().quickSeason, state.theme === "season" ? "season" : null, function (id) {
+        state.theme = (state.theme === id) ? "all" : id;
+        renderChips(); render(true);
+      });
+    }
     qa.setAttribute("aria-label", t().quickAgeLabel);
     qt.setAttribute("aria-label", t().quickTagLabel);
 
@@ -813,15 +825,16 @@
       var tags = [];
       if (closed) tags.push('<span class="tag tag--closed">' + esc(t().closedToday) + "</span>");
       var ss = seasonState(p);
+      var seasonBadge = "";
       if (ss) {
-        var sl = ss === "ended"
-          ? t().seasonEnded
-          : (ss === "upcoming"
-              ? md(p.season.start) + (state.lang === "ja" ? " 開催" : " 개최")
-              : seasonShort(p) + (state.lang === "ja" ? "まで" : "까지"));
+        var sRange = md(p.season.start) + "~" + md(p.season.end);
+        var sState = ss === "ended" ? t().seasonEnded : (ss === "upcoming" ? t().seasonUpcoming : t().seasonOngoing);
         var stTitle = p.season.title ? pick(p.season.title) : "";
-        tags.push('<span class="tag tag--season' + (ss === "ended" ? " is-ended" : "") + '"' +
-          (stTitle ? ' title="' + esc(stTitle) + '"' : "") + ">🎄 " + esc(sl) + "</span>");
+        seasonBadge = '<p class="card__season">' +
+          '<span class="tag tag--season' + (ss === "ended" ? " is-ended" : "") + (ss === "upcoming" ? " is-upcoming" : "") + '"' +
+            (stTitle ? ' title="' + esc(stTitle) + '"' : "") + '>📅 ' + esc(sRange) + "</span>" +
+          '<span class="card__season-state card__season-state--' + ss + '">' + esc(sState) + "</span>" +
+          "</p>";
       }
       tags.push('<span class="tag tag--' + p.cost + '">' + esc(costLabel(p.cost)) + "</span>");
       tags.push('<span class="tag tag--theme">' + esc(themeText(p)) + "</span>");
@@ -845,6 +858,7 @@
       card.innerHTML =
         numHtml +
         '<div class="card__main">' +
+          seasonBadge +
           '<h3 class="card__title">' + esc(pick(p.name)) + "</h3>" +
           '<p class="card__meta">' + esc(regionLabel(p.region)) + distHtml + "</p>" +
           '<p class="card__hours">' + esc(pick(p.hours)) + "</p>" +
